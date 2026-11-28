@@ -1,7 +1,7 @@
 /**
  * Paediatric Material You ("Candy Tonal") — Design Tokens
- * Generated from docs/DESIGN_LANGUAGE.md
- * Do not edit manually — update the source document instead.
+ * Client-approved palette (juicy pastel M3) with design doc neutrals/feedback
+ * Source: docs/DESIGN_LANGUAGE.md + client review
  */
 
 :root {
@@ -12,9 +12,9 @@
   --font-body: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
 
   /* ========================================================================
-   * Base Surfaces & Ink (Neutral & Canvas)
+   * Base Surfaces & Ink (Neutral & Canvas) — from design doc
    * ======================================================================== */
-  --surface-canvas: #FFFDF9;
+  --surface-canvas: #FFFBF5;           /* Client-approved canvas */
   --surface-container-low: #F7F3EB;
   --surface-container: #FFFFFF;
   --surface-overlay: rgba(38, 32, 46, 0.32);
@@ -23,49 +23,50 @@
   --ink-muted: #8E879C;
 
   /* ========================================================================
-   * Candy Tonal Module Palettes
+   * Candy Tonal Module Palettes — Client-approved
    * Each module: --tone-<name>-bg (container fill), --tone-<name>-ink (deep text),
    * --tone-<name>-accent (vibrant badge/active), --tone-<name>-tint (subtle blob)
+   * Tint derived: color-mix(in oklab, var(--tone-*-bg) 65%, white)
    * ======================================================================== */
 
-  /* 1. Sunny Yellow */
-  --tone-yellow-bg: #FFF3C4;
-  --tone-yellow-ink: #5C4300;
-  --tone-yellow-accent: #F59E0B;
-  --tone-yellow-tint: #FDE68A;
+  /* 1. Sunny Yellow — Maintenance Fluids / Visits */
+  --tone-yellow-bg: #FEF08A;
+  --tone-yellow-ink: #713F12;
+  --tone-yellow-accent: #FACC15;
+  --tone-yellow-tint: color-mix(in oklab, #FEF08A 65%, white);
 
-  /* 2. Mint Green */
-  --tone-mint-bg: #D6F5E3;
-  --tone-mint-ink: #0F4C2E;
-  --tone-mint-accent: #10B981;
-  --tone-mint-tint: #A7F3D0;
+  /* 2. Mint Green — Neonatal Jaundice / Meds */
+  --tone-mint-bg: #BBF7D0;
+  --tone-mint-ink: #14532D;
+  --tone-mint-accent: #4ADE80;
+  --tone-mint-tint: color-mix(in oklab, #BBF7D0 65%, white);
 
-  /* 3. Sky Blue */
-  --tone-sky-bg: #D8EEFF;
-  --tone-sky-ink: #0C3B66;
-  --tone-sky-accent: #0EA5E9;
-  --tone-sky-tint: #BAE6FD;
+  /* 3. Sky Blue — BP Percentile / Labs */
+  --tone-sky-bg: #BAE6FD;
+  --tone-sky-ink: #0C4A6E;
+  --tone-sky-accent: #38BDF8;
+  --tone-sky-tint: color-mix(in oklab, #BAE6FD 65%, white);
 
-  /* 4. Lavender Purple */
-  --tone-lavender-bg: #EDE2FF;
-  --tone-lavender-ink: #3B1E6D;
-  --tone-lavender-accent: #8B5CF6;
-  --tone-lavender-tint: #DDD6FE;
+  /* 4. Lavender Purple — Growth Charts / Telehealth */
+  --tone-lavender-bg: #E9D5FF;
+  --tone-lavender-ink: #581C87;
+  --tone-lavender-accent: #C084FC;
+  --tone-lavender-tint: color-mix(in oklab, #E9D5FF 65%, white);
 
-  /* 5. Bubblegum Pink */
-  --tone-pink-bg: #FFE0EC;
-  --tone-pink-ink: #6B1438;
-  --tone-pink-accent: #EC4899;
-  --tone-pink-tint: #FBCFE8;
+  /* 5. Bubblegum Pink — Paracetamol Overdose / Vitals */
+  --tone-pink-bg: #FBCFE8;
+  --tone-pink-ink: #831843;
+  --tone-pink-accent: #F472B6;
+  --tone-pink-tint: color-mix(in oklab, #FBCFE8 65%, white);
 
-  /* 6. Peach Coral */
-  --tone-peach-bg: #FFE4D6;
-  --tone-peach-ink: #6E240A;
-  --tone-peach-accent: #F97316;
-  --tone-peach-tint: #FED7AA;
+  /* 6. Peach Coral — Weight Loss / WET FLAG */
+  --tone-peach-bg: #FED7AA;
+  --tone-peach-ink: #7C2D12;
+  --tone-peach-accent: #FB923C;
+  --tone-peach-tint: color-mix(in oklab, #FED7AA 65%, white);
 
   /* ========================================================================
-   * System Feedback States
+   * System Feedback States — from design doc
    * ======================================================================== */
   --feedback-success-bg: #DCFCE7;
   --feedback-success-ink: #14532D;
@@ -95,8 +96,7 @@
   --shadow-float: 0 20px 40px -12px rgba(35, 31, 43, 0.14);
 
   /* ========================================================================
-   * Spacing Scale (8pt base grid) — maps to Tailwind spacing
-   * 1 = 4px, 2 = 8px, 3 = 12px, 4 = 16px, 5 = 20px, 6 = 24px, 7 = 28px, 8 = 32px
+   * Spacing Scale (8pt base grid)
    * ======================================================================== */
   --space-1: 4px;
   --space-2: 8px;
@@ -176,7 +176,6 @@ body {
 
 /* ========================================================================
  * Utility Classes for Common Patterns
- * Use these in components instead of raw CSS vars where convenient
  * ======================================================================== */
 
 /* Layout */
@@ -267,7 +266,16 @@ body {
   transform: translateY(-3px) scale(1.015);
   box-shadow: var(--shadow-lift);
 }
+.btn-base:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: var(--shadow-lift);
+}
 .interactive:active {
+  transform: scale(0.96);
+  transition-duration: 120ms;
+  transition-timing-function: var(--ease-out);
+}
+.btn-base:active {
   transform: scale(0.96);
   transition-duration: 120ms;
   transition-timing-function: var(--ease-out);
@@ -321,10 +329,6 @@ body {
 .btn-base:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
-}
-.btn-base:hover {
-  transform: translateY(-3px) scale(1.015);
-  box-shadow: var(--shadow-lift);
 }
 .btn-base:active {
   transform: scale(0.96);
