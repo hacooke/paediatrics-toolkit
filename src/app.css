@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/*
+ * Tailwind CSS v4+ uses @import 'tailwindcss' instead of the old
+ * @tailwind base/components/utilities directives.
+ *
+ * Our tailwind.config.js disables all design-token utilities (colors,
+ * typography, borders, shadows, etc.) keeping only layout utilities.
+ * All design tokens come from tokens.css via CSS custom properties.
+ *
+ * Utility classes from tokens.css (.flex, .gap-4, .rounded-lg, .card-base,
+ * .tone-yellow, .btn-base, etc.) are available globally.
+ */
+
+/* Global page setup is already in tokens.css body { ... } */
+
+/* Ensure the app root fills viewport for PWA standalone */
+#app {
+  min-height: 100vh;
+  min-height: 100dvh; /* dynamic viewport height for mobile browsers */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Prevent zoom on input focus on iOS (font-size >= 16px) */
+@media screen and (max-width: 768px) {
+  input[type="text"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="email"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection colors using our accent */
+::selection {
+  background: var(--tone-sky-tint);
+  color: var(--tone-sky-ink);
+}

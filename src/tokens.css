@@ -1,0 +1,341 @@
+/**
+ * Paediatric Material You ("Candy Tonal") — Design Tokens
+ * Generated from docs/DESIGN_LANGUAGE.md
+ * Do not edit manually — update the source document instead.
+ */
+
+:root {
+  /* ========================================================================
+   * Fonts
+   * ======================================================================== */
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+
+  /* ========================================================================
+   * Base Surfaces & Ink (Neutral & Canvas)
+   * ======================================================================== */
+  --surface-canvas: #FFFDF9;
+  --surface-container-low: #F7F3EB;
+  --surface-container: #FFFFFF;
+  --surface-overlay: rgba(38, 32, 46, 0.32);
+  --ink-primary: #231F2B;
+  --ink-secondary: #5E586B;
+  --ink-muted: #8E879C;
+
+  /* ========================================================================
+   * Candy Tonal Module Palettes
+   * Each module: --tone-<name>-bg (container fill), --tone-<name>-ink (deep text),
+   * --tone-<name>-accent (vibrant badge/active), --tone-<name>-tint (subtle blob)
+   * ======================================================================== */
+
+  /* 1. Sunny Yellow */
+  --tone-yellow-bg: #FFF3C4;
+  --tone-yellow-ink: #5C4300;
+  --tone-yellow-accent: #F59E0B;
+  --tone-yellow-tint: #FDE68A;
+
+  /* 2. Mint Green */
+  --tone-mint-bg: #D6F5E3;
+  --tone-mint-ink: #0F4C2E;
+  --tone-mint-accent: #10B981;
+  --tone-mint-tint: #A7F3D0;
+
+  /* 3. Sky Blue */
+  --tone-sky-bg: #D8EEFF;
+  --tone-sky-ink: #0C3B66;
+  --tone-sky-accent: #0EA5E9;
+  --tone-sky-tint: #BAE6FD;
+
+  /* 4. Lavender Purple */
+  --tone-lavender-bg: #EDE2FF;
+  --tone-lavender-ink: #3B1E6D;
+  --tone-lavender-accent: #8B5CF6;
+  --tone-lavender-tint: #DDD6FE;
+
+  /* 5. Bubblegum Pink */
+  --tone-pink-bg: #FFE0EC;
+  --tone-pink-ink: #6B1438;
+  --tone-pink-accent: #EC4899;
+  --tone-pink-tint: #FBCFE8;
+
+  /* 6. Peach Coral */
+  --tone-peach-bg: #FFE4D6;
+  --tone-peach-ink: #6E240A;
+  --tone-peach-accent: #F97316;
+  --tone-peach-tint: #FED7AA;
+
+  /* ========================================================================
+   * System Feedback States
+   * ======================================================================== */
+  --feedback-success-bg: #DCFCE7;
+  --feedback-success-ink: #14532D;
+  --feedback-success-accent: #22C55E;
+
+  --feedback-warning-bg: #FEF3C7;
+  --feedback-warning-ink: #78350F;
+  --feedback-warning-accent: #F59E0B;
+
+  --feedback-critical-bg: #FEE2E2;
+  --feedback-critical-ink: #7F1D1D;
+  --feedback-critical-accent: #EF4444;
+
+  /* ========================================================================
+   * Geometry & Motion
+   * ======================================================================== */
+  --radius-xl: 32px;
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 16px;
+  --radius-pill: 9999px;
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-lift: 0 12px 24px -6px rgba(35, 31, 43, 0.08);
+  --shadow-float: 0 20px 40px -12px rgba(35, 31, 43, 0.14);
+
+  /* ========================================================================
+   * Spacing Scale (8pt base grid) — maps to Tailwind spacing
+   * 1 = 4px, 2 = 8px, 3 = 12px, 4 = 16px, 5 = 20px, 6 = 24px, 7 = 28px, 8 = 32px
+   * ======================================================================== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-18: 72px;
+
+  /* ========================================================================
+   * Typography Scale (Desktop / Mobile)
+   * ======================================================================== */
+  --text-hero: clamp(1.75rem, 5vw, 2.25rem);
+  --text-section: clamp(1.25rem, 4vw, 1.5rem);
+  --text-card: clamp(1.05rem, 3vw, 1.125rem);
+  --text-body: clamp(0.95rem, 2.5vw, 1rem);
+  --text-button: 0.9375rem;
+  --text-caption: 0.75rem;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.25;
+  --leading-normal: 1.55;
+  --leading-button: 1.0;
+  --leading-caption: 1.2;
+
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.01em;
+  --tracking-wider: 0.03em;
+
+  /* ========================================================================
+   * Touch Targets
+   * ======================================================================== */
+  --touch-target-min: 48px;
+}
+
+/* ========================================================================
+ * Global Base Styles
+ * ======================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  color: var(--ink-primary);
+  background: var(--surface-canvas);
+  letter-spacing: var(--tracking-normal);
+}
+
+/* ========================================================================
+ * Focus Styles (Accessibility)
+ * ======================================================================== */
+:focus-visible {
+  outline: 3px solid var(--accent, var(--tone-sky-accent));
+  outline-offset: 3px;
+}
+
+/* ========================================================================
+ * Utility Classes for Common Patterns
+ * Use these in components instead of raw CSS vars where convenient
+ * ======================================================================== */
+
+/* Layout */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-5 { gap: var(--space-5); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+
+.p-4 { padding: var(--space-4); }
+.p-5 { padding: var(--space-5); }
+.p-6 { padding: var(--space-6); }
+.px-4 { padding-inline: var(--space-4); }
+.px-5 { padding-inline: var(--space-5); }
+.px-6 { padding-inline: var(--space-6); }
+.py-3 { padding-block: var(--space-3); }
+.py-4 { padding-block: var(--space-4); }
+
+/* Radius */
+.rounded-xl { border-radius: var(--radius-xl); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-pill { border-radius: var(--radius-pill); }
+
+/* Shadows */
+.shadow-lift { box-shadow: var(--shadow-lift); }
+.shadow-float { box-shadow: var(--shadow-float); }
+
+/* Typography */
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+
+.text-hero { font-size: var(--text-hero); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
+.text-section { font-size: var(--text-section); font-weight: 600; line-height: var(--leading-snug); letter-spacing: var(--tracking-snug); }
+.text-card { font-size: var(--text-card); font-weight: 600; line-height: var(--leading-snug); }
+.text-body { font-size: var(--text-body); font-weight: 400; line-height: var(--leading-normal); }
+.text-button { font-size: var(--text-button); font-weight: 700; line-height: var(--leading-button); letter-spacing: var(--tracking-wide); }
+.text-caption { font-size: var(--text-caption); font-weight: 700; line-height: var(--leading-caption); letter-spacing: var(--tracking-wider); }
+
+/* Ink colors */
+.ink-primary { color: var(--ink-primary); }
+.ink-secondary { color: var(--ink-secondary); }
+.ink-muted { color: var(--ink-muted); }
+
+/* Surface backgrounds */
+.bg-canvas { background: var(--surface-canvas); }
+.bg-container-low { background: var(--surface-container-low); }
+.bg-container { background: var(--surface-container); }
+
+/* Module tone classes — apply to card/container elements */
+.tone-yellow { background: var(--tone-yellow-bg); color: var(--tone-yellow-ink); }
+.tone-mint { background: var(--tone-mint-bg); color: var(--tone-mint-ink); }
+.tone-sky { background: var(--tone-sky-bg); color: var(--tone-sky-ink); }
+.tone-lavender { background: var(--tone-lavender-bg); color: var(--tone-lavender-ink); }
+.tone-pink { background: var(--tone-pink-bg); color: var(--tone-pink-ink); }
+.tone-peach { background: var(--tone-peach-bg); color: var(--tone-peach-ink); }
+
+/* Feedback tone classes */
+.tone-success { background: var(--feedback-success-bg); color: var(--feedback-success-ink); }
+.tone-warning { background: var(--feedback-warning-bg); color: var(--feedback-warning-ink); }
+.tone-critical { background: var(--feedback-critical-bg); color: var(--feedback-critical-ink); }
+
+/* Accent colors for buttons/badges */
+.accent-yellow { background: var(--tone-yellow-accent); color: white; }
+.accent-mint { background: var(--tone-mint-accent); color: white; }
+.accent-sky { background: var(--tone-sky-accent); color: white; }
+.accent-lavender { background: var(--tone-lavender-accent); color: white; }
+.accent-pink { background: var(--tone-pink-accent); color: white; }
+.accent-peach { background: var(--tone-peach-accent); color: white; }
+
+.accent-success { background: var(--feedback-success-accent); color: white; }
+.accent-warning { background: var(--feedback-warning-accent); color: white; }
+.accent-critical { background: var(--feedback-critical-accent); color: white; }
+
+/* Interactive lift */
+.interactive {
+  transition: transform 280ms var(--ease-spring), box-shadow 280ms var(--ease-spring);
+}
+.interactive:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: var(--shadow-lift);
+}
+.interactive:active {
+  transform: scale(0.96);
+  transition-duration: 120ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* Minimum touch target */
+.touch-target {
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+}
+
+/* Input base styles */
+.input-base {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  color: var(--ink-primary);
+  background: var(--surface-container);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  width: 100%;
+  min-height: var(--touch-target-min);
+}
+.input-base::placeholder {
+  color: var(--ink-muted);
+}
+.input-base:focus {
+  outline: 3px solid var(--accent, var(--tone-sky-accent));
+  outline-offset: 2px;
+}
+
+/* Button base */
+.btn-base {
+  font-family: var(--font-body);
+  font-size: var(--text-button);
+  font-weight: 700;
+  line-height: var(--leading-button);
+  letter-spacing: var(--tracking-wide);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: var(--space-3) var(--space-6);
+  min-height: var(--touch-target-min);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  transition: transform 280ms var(--ease-spring), box-shadow 280ms var(--ease-spring);
+}
+.btn-base:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.btn-base:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: var(--shadow-lift);
+}
+.btn-base:active {
+  transform: scale(0.96);
+  transition-duration: 120ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* Card base */
+.card-base {
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  background: var(--surface-container);
+  color: var(--ink-primary);
+}
