@@ -15,7 +15,7 @@
 
 | Token | Hex | Usage |
 | --- | --- | --- |
-| `--surface-canvas` | `#FFFDF9` | Primary warm cream page background (replaces pure `#FFFFFF`) |
+| `--surface-canvas` | `#FFFBF5` | Primary warm cream page background (replaces pure `#FFFFFF`) |
 | `--surface-container-low` | `#F7F3EB` | Secondary panels, sidebars, and recessed input wells |
 | `--surface-container` | `#FFFFFF` | Elevated sheets, modals, and floating navigation bars |
 | `--surface-overlay` | `rgba(38, 32, 46, 0.32)` | Modal backdrop scrim (`backdrop-filter: blur(4px)`) |
@@ -23,18 +23,18 @@
 | `--ink-secondary` | `#5E586B` | Subtitles, metadata, and helper text |
 | `--ink-muted` | `#8E879C` | Placeholders and disabled states |
 
-### B. The 6 "Candy Tonal" Module Palettes
+### B. The 6 "Candy Tonal" Module Palettes (Client-Approved)
 
 Each functional category/card uses a matched triad: a **Pastel Container Fill**, a **Deep Tonal Ink** (for text/icons on that container), and a **Vibrant Accent** (for badges, icon wells, and active states).
 
 | Module / Semantic Role | Container Fill (`--bg`) | Deep Tonal Ink (`--ink`) | Vibrant Accent (`--accent`) | Subtle Blob / Secondary (`--tint`) |
 | --- | --- | --- | --- | --- |
-| **1. Sunny Yellow** (Visits / Scheduling) | `#FFF3C4` | `#5C4300` | `#F59E0B` | `#FDE68A` |
-| **2. Mint Green** (Medications / Wellness) | `#D6F5E3` | `#0F4C2E` | `#10B981` | `#A7F3D0` |
-| **3. Sky Blue** (Lab Results / Diagnostics) | `#D8EEFF` | `#0C3B66` | `#0EA5E9` | `#BAE6FD` |
-| **4. Lavender Purple** (Telehealth / Virtual) | `#EDE2FF` | `#3B1E6D` | `#8B5CF6` | `#DDD6FE` |
-| **5. Bubblegum Pink** (Vitals / Heart / Care) | `#FFE0EC` | `#6B1438` | `#EC4899` | `#FBCFE8` |
-| **6. Peach Coral** (Urgent Help / Triage) | `#FFE4D6` | `#6E240A` | `#F97316` | `#FED7AA` |
+| **1. Sunny Yellow** (Maintenance Fluids / Visits) | `#FEF08A` | `#713F12` | `#FACC15` | `color-mix(in oklab, #FEF08A 65%, white)` |
+| **2. Mint Green** (Neonatal Jaundice / Meds) | `#BBF7D0` | `#14532D` | `#4ADE80` | `color-mix(in oklab, #BBF7D0 65%, white)` |
+| **3. Sky Blue** (BP Percentile / Labs) | `#BAE6FD` | `#0C4A6E` | `#38BDF8` | `color-mix(in oklab, #BAE6FD 65%, white)` |
+| **4. Lavender Purple** (Growth Charts / Telehealth) | `#E9D5FF` | `#581C87` | `#C084FC` | `color-mix(in oklab, #E9D5FF 65%, white)` |
+| **5. Bubblegum Pink** (Paracetamol OD / Vitals) | `#FBCFE8` | `#831843` | `#F472B6` | `color-mix(in oklab, #FBCFE8 65%, white)` |
+| **6. Peach Coral** (Weight Loss / WETFLAG) | `#FED7AA` | `#7C2D12` | `#FB923C` | `color-mix(in oklab, #FED7AA 65%, white)` |
 
 ### C. System Feedback States
 
@@ -80,7 +80,7 @@ Pair a rounded, friendly geometric display typeface with a highly legible humani
 
 Avoid pure black shadows (`rgba(0,0,0,...)`). Use warm, low-opacity plum-tinted elevation only on floating elements:
 
-* **Flat Tonal Card (Default):** `box-shadow: none;` (relies on pastel surface contrast against `#FFFDF9`).
+* **Flat Tonal Card (Default):** `box-shadow: none;` (relies on pastel surface contrast against `#FFFBF5`).
 * **Hover / Interactive Lift:** `box-shadow: 0 12px 24px -6px rgba(35, 31, 43, 0.08);`
 * **Floating Header / Modal / Sheet:** `box-shadow: 0 20px 40px -12px rgba(35, 31, 43, 0.14);`
 
@@ -113,42 +113,57 @@ Avoid pure black shadows (`rgba(0,0,0,...)`). Use warm, low-opacity plum-tinted 
   --font-body: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
 
   /* Base Surfaces & Ink */
-  --surface-canvas: #FFFDF9;
+  --surface-canvas: #FFFBF5;
   --surface-container-low: #F7F3EB;
   --surface-container: #FFFFFF;
+  --surface-overlay: rgba(38, 32, 46, 0.32);
   --ink-primary: #231F2B;
   --ink-secondary: #5E586B;
+  --ink-muted: #8E879C;
 
-  /* Candy Tonal Modules */
-  --tone-yellow-bg: #FFF3C4;
-  --tone-yellow-ink: #5C4300;
-  --tone-yellow-accent: #F59E0B;
-  --tone-yellow-tint: #FDE68A;
+  /* Candy Tonal Modules (Client-Approved) */
+  --tone-yellow-bg: #FEF08A;
+  --tone-yellow-ink: #713F12;
+  --tone-yellow-accent: #FACC15;
+  --tone-yellow-tint: color-mix(in oklab, #FEF08A 65%, white);
 
-  --tone-mint-bg: #D6F5E3;
-  --tone-mint-ink: #0F4C2E;
-  --tone-mint-accent: #10B981;
-  --tone-mint-tint: #A7F3D0;
+  --tone-mint-bg: #BBF7D0;
+  --tone-mint-ink: #14532D;
+  --tone-mint-accent: #4ADE80;
+  --tone-mint-tint: color-mix(in oklab, #BBF7D0 65%, white);
 
-  --tone-sky-bg: #D8EEFF;
-  --tone-sky-ink: #0C3B66;
-  --tone-sky-accent: #0EA5E9;
-  --tone-sky-tint: #BAE6FD;
+  --tone-sky-bg: #BAE6FD;
+  --tone-sky-ink: #0C4A6E;
+  --tone-sky-accent: #38BDF8;
+  --tone-sky-tint: color-mix(in oklab, #BAE6FD 65%, white);
 
-  --tone-lavender-bg: #EDE2FF;
-  --tone-lavender-ink: #3B1E6D;
-  --tone-lavender-accent: #8B5CF6;
-  --tone-lavender-tint: #DDD6FE;
+  --tone-lavender-bg: #E9D5FF;
+  --tone-lavender-ink: #581C87;
+  --tone-lavender-accent: #C084FC;
+  --tone-lavender-tint: color-mix(in oklab, #E9D5FF 65%, white);
 
-  --tone-pink-bg: #FFE0EC;
-  --tone-pink-ink: #6B1438;
-  --tone-pink-accent: #EC4899;
-  --tone-pink-tint: #FBCFE8;
+  --tone-pink-bg: #FBCFE8;
+  --tone-pink-ink: #831843;
+  --tone-pink-accent: #F472B6;
+  --tone-pink-tint: color-mix(in oklab, #FBCFE8 65%, white);
 
-  --tone-peach-bg: #FFE4D6;
-  --tone-peach-ink: #6E240A;
-  --tone-peach-accent: #F97316;
-  --tone-peach-tint: #FED7AA;
+  --tone-peach-bg: #FED7AA;
+  --tone-peach-ink: #7C2D12;
+  --tone-peach-accent: #FB923C;
+  --tone-peach-tint: color-mix(in oklab, #FED7AA 65%, white);
+
+  /* Feedback States */
+  --feedback-success-bg: #DCFCE7;
+  --feedback-success-ink: #14532D;
+  --feedback-success-accent: #22C55E;
+
+  --feedback-warning-bg: #FEF3C7;
+  --feedback-warning-ink: #78350F;
+  --feedback-warning-accent: #F59E0B;
+
+  --feedback-critical-bg: #FEE2E2;
+  --feedback-critical-ink: #7F1D1D;
+  --feedback-critical-accent: #EF4444;
 
   /* Geometry & Motion */
   --radius-xl: 32px;
@@ -157,15 +172,16 @@ Avoid pure black shadows (`rgba(0,0,0,...)`). Use warm, low-opacity plum-tinted 
   --radius-sm: 16px;
   --radius-pill: 9999px;
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-lift: 0 12px 24px -6px rgba(35, 31, 43, 0.08);
+  --shadow-float: 0 20px 40px -12px rgba(35, 31, 43, 0.14);
 }
-
 ```
 
 
 ## 8. Implementation Rules for Agents
 
-1. **Never use pure `#000000` or pure `#FFFFFF` as the main page canvas**; always ground the page in `--surface-canvas` (`#FFFDF9`) so pastel containers pop gently.
+1. **Never use pure `#000000` or pure `#FFFFFF` as the main page canvas**; always ground the page in `--surface-canvas` (`#FFFBF5`) so pastel containers pop gently.
 2. **Avoid `1px solid` borders on cards and buttons.** Separate elements using tonal fill shifts (`--tone-*-bg` vs. `--surface-canvas`) and generous spacing (`16px–24px` gaps).
 3. **Match text/icon color to the container's tonal family.** Never place generic gray text inside a colored Candy Tonal card—use that card's specific `--tone-*-ink` token.
 4. **Enforce pill shapes (`9999px`) on all interactive buttons, tags, and filter chips**, and `28px` squircle corners on content cards.
