@@ -1,0 +1,28 @@
+{
+  "name": "Paediatrics Toolkit",
+  "short_name": "PaedsKit",
+  "description": "Clinical tools for paediatric care",
+  "theme_color": "#FFFBF5",
+  "background_color": "#FFFBF5",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    { "src": "/pwa-64x64.png", "sizes": "64x64", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/maskable-icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "categories": ["medical", "health", "productivity"],
+  "screenshots": [],
+  "shortcuts": [
+    { "name": "Maintenance Fluids", "short_name": "Fluids", "description": "Holliday-Segar maintenance fluid calculator", "url": "/tools/maintenance-fluids", "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }] },
+    { "name": "Neonatal Jaundice", "short_name": "Jaundice", "description": "Bilirubin thresholds, phototherapy & exchange criteria", "url": "/tools/neonatal-jaundice", "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }] },
+    { "name": "BP Percentile", "short_name": "BP %ile", "description": "Age/sex/height-adjusted blood pressure percentiles", "url": "/tools/bp-percentile", "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }] },
+    { "name": "Growth Charts", "short_name": "Growth", "description": "WHO/CDC percentiles, z-scores, growth velocity", "url": "/tools/growth-charts", "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }] },
+    { "name": "Paracetamol Overdose", "short_name": "Paracetamol", "description": "Rumack-Matthew nomogram, NAC dosing protocols", "url": "/tools/paracetamol-overdose", "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }] },
+    { "name": "Percentage Weight Loss", "short_name": "Weight Loss", "description": "Newborn weight change tracking & clinical thresholds", "url": "/tools/weight-loss", "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }] },
+    { "name": "WETFLAG", "short_name": "WETFLAG", "description": "Paediatric resuscitation drug doses & equipment", "url": "/tools/wetflag", "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }] }
+  ]
+}

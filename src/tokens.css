@@ -273,6 +273,7 @@ body {
 .tone-pink { background: var(--tone-pink-bg); color: var(--tone-pink-ink); }
 .tone-peach { background: var(--tone-peach-bg); color: var(--tone-peach-ink); }
 .tone-coral { background: var(--tone-coral-bg); color: var(--tone-coral-ink); }
+.tone-indigo { background: var(--tone-indigo-bg); color: var(--tone-indigo-ink); }
 
 /* Feedback tone classes */
 .tone-success { background: var(--feedback-success-bg); color: var(--feedback-success-ink); }
@@ -287,10 +288,25 @@ body {
 .accent-pink { background: var(--tone-pink-accent); color: white; }
 .accent-peach { background: var(--tone-peach-accent); color: white; }
 .accent-coral { background: var(--tone-coral-accent); color: white; }
+.accent-indigo { background: var(--tone-indigo-accent); color: white; }
 
 .accent-success { background: var(--feedback-success-accent); color: white; }
 .accent-warning { background: var(--feedback-warning-accent); color: white; }
 .accent-critical { background: var(--feedback-critical-accent); color: white; }
+
+/* Vivid emphasis colors for focus rings, decorative blobs */
+.vivid-yellow { color: var(--tone-yellow-vivid); }
+.vivid-mint { color: var(--tone-mint-vivid); }
+.vivid-sky { color: var(--tone-sky-vivid); }
+.vivid-lavender { color: var(--tone-lavender-vivid); }
+.vivid-pink { color: var(--tone-pink-vivid); }
+.vivid-peach { color: var(--tone-peach-vivid); }
+.vivid-coral { color: var(--tone-coral-vivid); }
+.vivid-indigo { color: var(--tone-indigo-vivid); }
+
+.vivid-success { color: var(--feedback-success-accent); }
+.vivid-warning { color: var(--feedback-warning-accent); }
+.vivid-critical { color: var(--feedback-critical-accent); }
 
 /* Interactive lift */
 .interactive {

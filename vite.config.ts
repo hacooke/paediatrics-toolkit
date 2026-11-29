@@ -2,6 +2,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vite'
+import { pwaShortcuts } from './src/lib/tools.ts'
 
 export default defineConfig({
   plugins: [
@@ -28,15 +29,7 @@ export default defineConfig({
         ],
         categories: ['medical', 'health', 'productivity'],
         screenshots: [],
-        shortcuts: [
-          { name: 'Maintenance Fluids', short_name: 'Fluids', description: 'Holliday-Segar maintenance fluid calculator', url: '/tools/maintenance-fluids', icons: [{ src: '/pwa-192x192.png', sizes: '192x192' }] },
-          { name: 'Neonatal Jaundice', short_name: 'Jaundice', description: 'Bilirubin thresholds, phototherapy & exchange criteria', url: '/tools/neonatal-jaundice', icons: [{ src: '/pwa-192x192.png', sizes: '192x192' }] },
-          { name: 'BP Percentile', short_name: 'BP %ile', description: 'Age/sex/height-adjusted blood pressure percentiles', url: '/tools/bp-percentile', icons: [{ src: '/pwa-192x192.png', sizes: '192x192' }] },
-          { name: 'Growth Charts', short_name: 'Growth', description: 'WHO/CDC percentiles, z-scores, growth velocity', url: '/tools/growth-charts', icons: [{ src: '/pwa-192x192.png', sizes: '192x192' }] },
-          { name: 'Paracetamol Overdose', short_name: 'Paracetamol', description: 'Rumack-Matthew nomogram, NAC dosing protocols', url: '/tools/paracetamol-overdose', icons: [{ src: '/pwa-192x192.png', sizes: '192x192' }] },
-          { name: 'Percentage Weight Loss', short_name: 'Weight Loss', description: 'Newborn weight change tracking & clinical thresholds', url: '/tools/weight-loss', icons: [{ src: '/pwa-192x192.png', sizes: '192x192' }] },
-          { name: 'WETFLAG', short_name: 'WETFLAG', description: 'Paediatric resuscitation drug doses & equipment', url: '/tools/wetflag', icons: [{ src: '/pwa-192x192.png', sizes: '192x192' }] }
-        ]
+        shortcuts: pwaShortcuts,
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],

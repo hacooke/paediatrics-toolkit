@@ -110,7 +110,9 @@ export async function updateSettings(partial: Partial<AppSettings>): Promise<voi
   await db.settings.put({ ...settings, ...partial });
 }
 
-/** Auto-cleanup old entries based on retention setting */
+/** Auto-cleanup old entries based on retention setting.
+ *  Call explicitly from onMount in App.svelte, not on module import.
+ */
 export async function cleanupOldEntries(): Promise<number> {
   const settings = await getSettings();
   if (!settings.dataRetentionDays) return 0;
@@ -121,5 +123,5 @@ export async function cleanupOldEntries(): Promise<number> {
   return await db.entries.where('updatedAt').below(cutoff).delete();
 }
 
-// Run cleanup on startup
-cleanupOldEntries().catch(console.error);
+// NOTE: cleanupOldEntries() is no longer called on import.
+// Call it explicitly from App.svelte onMount after router init.

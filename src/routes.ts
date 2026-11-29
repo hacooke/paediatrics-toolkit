@@ -1,35 +1,28 @@
 /**
  * Client-side router for tool routes.
  * Simple hash-based routing for PWA compatibility.
+ * Single source of truth: src/lib/tools.ts
  */
 
-export type Route =
-  | 'home'
-  | 'tools/maintenance-fluids'
-  | 'tools/neonatal-jaundice'
-  | 'tools/bp-percentile'
-  | 'tools/growth-charts'
-  | 'tools/paracetamol-overdose'
-  | 'tools/weight-loss'
-  | 'tools/wetflag'
-  | 'settings';
+import { tools, type AppRoute } from './lib/tools';
 
-export interface RouteMatch {
-  route: Route;
-  params: Record<string, string>;
-}
+// Build route patterns from tools config (single source of truth)
+const toolRoutePatterns = tools.map(tool => ({
+  pattern: new RegExp(`^/tools/${tool.id}\\/?$`),
+  route: `tools/${tool.id}` as AppRoute,
+  paramNames: [] as string[],
+}));
 
-const routePatterns: Array<{ pattern: RegExp; route: Route; paramNames: string[] }> = [
+const routePatterns: Array<{ pattern: RegExp; route: AppRoute; paramNames: string[] }> = [
   { pattern: /^\/$/, route: 'home', paramNames: [] },
-  { pattern: /^\/tools\/maintenance-fluids\/?$/, route: 'tools/maintenance-fluids', paramNames: [] },
-  { pattern: /^\/tools\/neonatal-jaundice\/?$/, route: 'tools/neonatal-jaundice', paramNames: [] },
-  { pattern: /^\/tools\/bp-percentile\/?$/, route: 'tools/bp-percentile', paramNames: [] },
-  { pattern: /^\/tools\/growth-charts\/?$/, route: 'tools/growth-charts', paramNames: [] },
-  { pattern: /^\/tools\/paracetamol-overdose\/?$/, route: 'tools/paracetamol-overdose', paramNames: [] },
-  { pattern: /^\/tools\/weight-loss\/?$/, route: 'tools/weight-loss', paramNames: [] },
-  { pattern: /^\/tools\/wetflag\/?$/, route: 'tools/wetflag', paramNames: [] },
+  ...toolRoutePatterns,
   { pattern: /^\/settings\/?$/, route: 'settings', paramNames: [] },
 ];
+
+export type RouteMatch = {
+  route: AppRoute;
+  params: Record<string, string>;
+};
 
 export function parseRoute(pathname: string): RouteMatch {
   for (const { pattern, route, paramNames } of routePatterns) {
@@ -48,20 +41,33 @@ export function getPathname(): string {
   return hash || window.location.pathname;
 }
 
-export function navigate(route: Route, params?: Record<string, string>): void {
-  let path: string;
-  switch (route) {
-    case 'home': path = '/'; break;
-    case 'tools/maintenance-fluids': path = '/tools/maintenance-fluids'; break;
-    case 'tools/neonatal-jaundice': path = '/tools/neonatal-jaundice'; break;
-    case 'tools/bp-percentile': path = '/tools/bp-percentile'; break;
-    case 'tools/growth-charts': path = '/tools/growth-charts'; break;
-    case 'tools/paracetamol-overdose': path = '/tools/paracetamol-overdose'; break;
-    case 'tools/weight-loss': path = '/tools/weight-loss'; break;
-    case 'tools/wetflag': path = '/tools/wetflag'; break;
-    case 'settings': path = '/settings'; break;
-    default: path = '/';
+/** Derive path from routePatterns (single source of truth) */
+function routeToPath(route: AppRoute, params?: Record<string, string>): string {
+  // Find the pattern for this route
+  const entry = routePatterns.find(p => p.route === route);
+  if (!entry) return '/';
+
+  // For static routes (no params), extract the base path from the regex
+  const staticRoutes: Record<AppRoute, string> = {
+    home: '/',
+    settings: '/settings',
+    ...Object.fromEntries(tools.map(t => [`tools/${t.id}` as AppRoute, `/tools/${t.id}`])),
+  } as Record<AppRoute, string>;
+
+  let path = staticRoutes[route] || '/';
+
+  // Replace params if any (future-proofing for dynamic routes)
+  if (params) {
+    Object.entries(params).forEach(([key, value]) => {
+      path = path.replace(`:${key}`, value);
+    });
   }
+
+  return path;
+}
+
+export function navigate(route: AppRoute, params?: Record<string, string>): void {
+  const path = routeToPath(route, params);
   window.location.hash = path;
 }
 
