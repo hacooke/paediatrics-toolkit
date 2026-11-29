@@ -4,7 +4,7 @@
   import { tools, type ToolConfig } from './lib/tools';
   import ToolPlaceholder from './lib/ToolPlaceholder.svelte';
   import SettingsPage from './lib/SettingsPage.svelte';
-  import SettingsIcon from './lib/icons/Settings.svelte';
+  import BurgerMenuIcon from './lib/icons/BurgerMenu.svelte';
   import { cleanupOldEntries } from './stores/toolStore';
 
   onMount(() => {
@@ -22,22 +22,33 @@
 
 <div class="flex flex-col min-h-dvh bg-canvas">
   <header class="flex items-center justify-between px-4 py-3 bg-canvas/95 backdrop-blur-sm sticky top-0 z-header">
-    <div class="flex flex-col">
-      <span class="text-xs font-extrabold uppercase tracking-wider ink-secondary">YOUR PAEDIATRIC TOOLKIT</span>
-      <a href="#/" class="font-display text-2xl font-bold tracking-tight ink-primary interactive" aria-label="PaedsKit — Home">PaedsKit</a>
-    </div>
-    <nav class="flex items-center gap-2">
-      <button
-        onclick={() => navigate('settings')}
-        class="w-10 h-10 rounded-xl bg-container-low flex items-center justify-center interactive ink-secondary hover:ink-primary"
-        aria-label="Settings"
-      >
-        <SettingsIcon />
-      </button>
-      <div class="w-10 h-10 rounded-[11px] flex items-center justify-center shrink-0 bg-container-low">
-        <img src="/pwa-192x192.png" alt="" class="w-8 h-8" style="scale: 0.9;" />
-      </div>
-    </nav>
+    {#if $currentRoute.route === 'settings'}
+      <!-- Settings page: title on left, logo on right (both clickable to go home) -->
+      <a href="#/" class="flex flex-col items-start" aria-label="PaedsKit — Home">
+        <span class="text-xs font-extrabold uppercase tracking-wider ink-secondary">YOUR PAEDIATRIC TOOLKIT</span>
+        <span class="font-display text-2xl font-bold tracking-tight ink-primary">PaedsKit</span>
+      </a>
+      <a href="#/" aria-label="PaedsKit — Home">
+        <div class="w-10 h-10 rounded-[11px] flex items-center justify-center shrink-0 bg-container-low">
+          <img src="/pwa-192x192.png" alt="" class="w-8 h-8" style="scale: 0.9;" />
+        </div>
+      </a>
+    {:else}
+      <!-- All other pages: title + burger menu -->
+      <a href="#/" class="flex flex-col items-start" aria-label="PaedsKit — Home">
+        <span class="text-xs font-extrabold uppercase tracking-wider ink-secondary">YOUR PAEDIATRIC TOOLKIT</span>
+        <span class="font-display text-2xl font-bold tracking-tight ink-primary">PaedsKit</span>
+      </a>
+      <nav class="flex items-center gap-2">
+        <button
+          onclick={() => navigate('settings')}
+          class="w-10 h-10 flex items-center justify-center interactive ink-secondary hover:ink-primary"
+          aria-label="Settings"
+        >
+          <BurgerMenuIcon class="w-6 h-6" />
+        </button>
+      </nav>
+    {/if}
   </header>
 
   <main class="flex-1 px-4 py-3 flex flex-col gap-4">
