@@ -15,15 +15,14 @@
   ];
 
   // Tool definitions matching client-approved palette
+  export type Tone = 'yellow' | 'mint' | 'sky' | 'lavender' | 'pink' | 'peach' | 'coral' | 'indigo';
+
   const tools = [
     {
       id: 'maintenance-fluids',
       title: 'Maintenance Fluids',
       subtitle: 'Holliday-Segar',
-      container: '#BAE6FD',
-      badge: '#38BDF8',
-      ink: '#0C4A6E',
-      blob: '#0284C7',
+      tone: 'sky' as Tone,
       blobPos: blobPositions[0],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -58,10 +57,7 @@
       id: 'neonatal-jaundice',
       title: 'Neonatal Jaundice',
       subtitle: 'Bilirubin',
-      container: '#FEF08A',
-      badge: '#FACC15',
-      ink: '#713F12',
-      blob: '#F59E0B',
+      tone: 'yellow' as Tone,
       blobPos: blobPositions[1],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
@@ -79,10 +75,7 @@
       id: 'bp-percentile',
       title: 'BP Percentile',
       subtitle: 'Age/Height',
-      container: '#FBCFE8',
-      badge: '#F472B6',
-      ink: '#831843',
-      blob: '#DB2777',
+      tone: 'pink' as Tone,
       blobPos: blobPositions[2],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
@@ -110,10 +103,7 @@
       id: 'growth-charts',
       title: 'Growth Charts',
       subtitle: 'WHO/CDC',
-      container: '#FED7AA',
-      badge: '#FB923C',
-      ink: '#7C2D12',
-      blob: '#EA580C',
+      tone: 'peach' as Tone,
       blobPos: blobPositions[3],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -173,10 +163,7 @@
       id: 'paracetamol-overdose',
       title: 'Paracetamol OD',
       subtitle: 'Rumack-Matthew',
-      container: '#E9D5FF',
-      badge: '#C084FC',
-      ink: '#581C87',
-      blob: '#9333EA',
+      tone: 'lavender' as Tone,
       blobPos: blobPositions[4],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
@@ -239,10 +226,7 @@
       id: 'weight-loss',
       title: '% Weight Loss',
       subtitle: 'Newborn',
-      container: '#BBF7D0',
-      badge: '#4ADE80',
-      ink: '#14532D',
-      blob: '#22C55E',
+      tone: 'mint' as Tone,
       blobPos: blobPositions[5],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
@@ -301,13 +285,10 @@
       `
     },
     {
-      id: 'wet-flag',
+      id: 'wetflag',
       title: 'WETFLAG',
       subtitle: 'Resuscitation',
-      container: '#FEE2E2',
-      badge: '#EF4444',
-      ink: '#7F1D1D',
-      blob: '#DC2626',
+      tone: 'coral' as Tone,
       blobPos: blobPositions[6],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
@@ -339,7 +320,7 @@
   // Placeholder component for tools not yet implemented
   function ToolPlaceholder({ name, tone, accent, description }: { name: string; tone: string; accent: string; description: string }) {
     return `
-      <div class="${tone} rounded-lg p-6 text-center">
+      <div data-tone="${tone}" class="rounded-lg p-6 text-center">
         <h3 class="font-display text-card mb-2">${name}</h3>
         <p class="text-body opacity-80">${description}</p>
       </div>
@@ -381,16 +362,15 @@
               href="#/tools/{tool.id}"
               class="m3-tile relative overflow-hidden flex flex-col justify-between p-4 touch-target"
               aria-label="{tool.title}"
-              style="background-color: {tool.container}; color: {tool.ink}; aspect-ratio: 1.08 / 1;"
+              data-tone={tool.tone}
             >
               <!-- Decorative blobs -->
-              <div class="tile-blob-1" style="background-color: {tool.blob}; top: {tool.blobPos.blob1.top}; right: {tool.blobPos.blob1.right}; left: {tool.blobPos.blob1.left}; bottom: {tool.blobPos.blob1.bottom};"></div>
-              <div class="tile-blob-2" style="background-color: {tool.blob}; bottom: {tool.blobPos.blob2.bottom}; right: {tool.blobPos.blob2.right}; left: {tool.blobPos.blob2.left}; top: {tool.blobPos.blob2.top};"></div>
+              <div class="tile-blob-1" style="top: {tool.blobPos.blob1.top}; right: {tool.blobPos.blob1.right}; left: {tool.blobPos.blob1.left}; bottom: {tool.blobPos.blob1.bottom};"></div>
+              <div class="tile-blob-2" style="bottom: {tool.blobPos.blob2.bottom}; right: {tool.blobPos.blob2.right}; left: {tool.blobPos.blob2.left}; top: {tool.blobPos.blob2.top};"></div>
 
               <!-- Icon pill (top-left) -->
               <div
                 class="m3-icon-pill w-16 h-16 flex items-center justify-center shrink-0 relative z-10 shadow-xs"
-                style="background-color: {tool.badge}; color: {tool.ink}; border-radius: 24px;"
               >
                 {@html tool.icon}
               </div>
@@ -419,19 +399,19 @@
         </div>
       </section>
     {:else if $currentRoute.route === 'tools/maintenance-fluids'}
-      {@html ToolPlaceholder({ name: 'Maintenance Fluids Calculator', tone: 'tone-mint', accent: 'accent-mint', description: 'Holliday-Segar method with electrolyte additives. Coming soon.' })}
+      {@html ToolPlaceholder({ name: 'Maintenance Fluids Calculator', tone: 'sky', accent: 'accent-sky', description: 'Holliday-Segar method with electrolyte additives. Coming soon.' })}
     {:else if $currentRoute.route === 'tools/neonatal-jaundice'}
-      {@html ToolPlaceholder({ name: 'Neonatal Jaundice Management', tone: 'tone-sky', accent: 'accent-sky', description: 'Bilirubin thresholds, phototherapy & exchange criteria. Coming soon.' })}
+      {@html ToolPlaceholder({ name: 'Neonatal Jaundice Management', tone: 'yellow', accent: 'accent-yellow', description: 'Bilirubin thresholds, phototherapy & exchange criteria. Coming soon.' })}
     {:else if $currentRoute.route === 'tools/bp-percentile'}
-      {@html ToolPlaceholder({ name: 'Blood Pressure Percentile', tone: 'tone-pink', accent: 'accent-pink', description: 'Age/sex/height-adjusted systolic & diastolic percentiles. Coming soon.' })}
+      {@html ToolPlaceholder({ name: 'Blood Pressure Percentile', tone: 'pink', accent: 'accent-pink', description: 'Age/sex/height-adjusted systolic & diastolic percentiles. Coming soon.' })}
     {:else if $currentRoute.route === 'tools/growth-charts'}
-      {@html ToolPlaceholder({ name: 'Growth Charts', tone: 'tone-lavender', accent: 'accent-lavender', description: 'WHO/CDC percentiles, z-scores, growth velocity. Coming soon.' })}
+      {@html ToolPlaceholder({ name: 'Growth Charts', tone: 'peach', accent: 'accent-peach', description: 'WHO/CDC percentiles, z-scores, growth velocity. Coming soon.' })}
     {:else if $currentRoute.route === 'tools/paracetamol-overdose'}
-      {@html ToolPlaceholder({ name: 'Paracetamol Overdose Management', tone: 'tone-peach', accent: 'accent-peach', description: 'Rumack-Matthew nomogram, NAC dosing protocols. Coming soon.' })}
+      {@html ToolPlaceholder({ name: 'Paracetamol Overdose Management', tone: 'lavender', accent: 'accent-lavender', description: 'Rumack-Matthew nomogram, NAC dosing protocols. Coming soon.' })}
     {:else if $currentRoute.route === 'tools/weight-loss'}
-      {@html ToolPlaceholder({ name: 'Percentage Weight Loss', tone: 'tone-yellow', accent: 'accent-yellow', description: 'Newborn weight change tracking & clinical thresholds. Coming soon.' })}
-    {:else if $currentRoute.route === 'tools/wet-flag'}
-      {@html ToolPlaceholder({ name: 'WETFLAG Emergency', tone: 'tone-critical', accent: 'accent-critical', description: 'Paediatric resuscitation drug doses & equipment sizing. Coming soon.' })}
+      {@html ToolPlaceholder({ name: 'Percentage Weight Loss', tone: 'mint', accent: 'accent-mint', description: 'Newborn weight change tracking & clinical thresholds. Coming soon.' })}
+    {:else if $currentRoute.route === 'tools/wetflag'}
+      {@html ToolPlaceholder({ name: 'WETFLAG Emergency', tone: 'coral', accent: 'accent-coral', description: 'Paediatric resuscitation drug doses & equipment sizing. Coming soon.' })}
     {:else if $currentRoute.route === 'settings'}
       <SettingsPage />
     {/if}
@@ -453,6 +433,9 @@
       transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
       background-color 0.25s ease,
       filter 0.25s ease;
+    background-color: var(--bg);
+    color: var(--ink);
+    aspect-ratio: 1.08 / 1;
   }
 
   .m3-tile:active {
@@ -463,6 +446,9 @@
   .m3-icon-pill {
     border-radius: 20px;
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background-color: var(--accent);
+    color: var(--ink);
+    border-radius: 24px;
   }
 
   /* Decorative blobs inside tiles */
@@ -476,6 +462,7 @@
     opacity: 0.28;
     pointer-events: none;
     transition: transform 0.4s ease;
+    background-color: var(--vivid);
   }
 
   .tile-blob-2 {
@@ -487,6 +474,7 @@
     border-radius: 50%;
     opacity: 0.2;
     pointer-events: none;
+    background-color: var(--vivid);
   }
 
   /* Focus styles for accessibility */

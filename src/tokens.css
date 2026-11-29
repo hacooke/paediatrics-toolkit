@@ -84,6 +84,19 @@
   --tone-indigo-accent: #818CF8;
   --tone-indigo-vivid: #4F46E5;
   --tone-indigo-tint: color-mix(in oklab, #C7D2FE 65%, white);
+
+  /* ========================================================================
+   * Tone scope aliases — enable data-tone attribute to set local vars
+   * ======================================================================== */
+  [data-tone="yellow"]   { --bg: var(--tone-yellow-bg);   --ink: var(--tone-yellow-ink);   --accent: var(--tone-yellow-accent);   --vivid: var(--tone-yellow-vivid);   --tint: var(--tone-yellow-tint); }
+  [data-tone="mint"]     { --bg: var(--tone-mint-bg);     --ink: var(--tone-mint-ink);     --accent: var(--tone-mint-accent);     --vivid: var(--tone-mint-vivid);     --tint: var(--tone-mint-tint); }
+  [data-tone="sky"]      { --bg: var(--tone-sky-bg);      --ink: var(--tone-sky-ink);      --accent: var(--tone-sky-accent);      --vivid: var(--tone-sky-vivid);      --tint: var(--tone-sky-tint); }
+  [data-tone="lavender"] { --bg: var(--tone-lavender-bg); --ink: var(--tone-lavender-ink); --accent: var(--tone-lavender-accent); --vivid: var(--tone-lavender-vivid); --tint: var(--tone-lavender-tint); }
+  [data-tone="pink"]     { --bg: var(--tone-pink-bg);     --ink: var(--tone-pink-ink);     --accent: var(--tone-pink-accent);     --vivid: var(--tone-pink-vivid);     --tint: var(--tone-pink-tint); }
+  [data-tone="peach"]    { --bg: var(--tone-peach-bg);    --ink: var(--tone-peach-ink);    --accent: var(--tone-peach-accent);    --vivid: var(--tone-peach-vivid);    --tint: var(--tone-peach-tint); }
+  [data-tone="coral"]    { --bg: var(--tone-coral-bg);    --ink: var(--tone-coral-ink);    --accent: var(--tone-coral-accent);    --vivid: var(--tone-coral-vivid);    --tint: var(--tone-coral-tint); }
+  [data-tone="indigo"]   { --bg: var(--tone-indigo-bg);   --ink: var(--tone-indigo-ink);   --accent: var(--tone-indigo-accent);   --vivid: var(--tone-indigo-vivid);   --tint: var(--tone-indigo-tint); }
+
   /* ========================================================================
    * System Feedback States — from design doc
    * ======================================================================== */
