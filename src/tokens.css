@@ -321,6 +321,11 @@ body {
   min-width: var(--touch-target-min);
 }
 
+/* Z-index layers */
+.z-header { z-index: 100; }
+.z-modal { z-index: 200; }
+.z-toast { z-index: 300; }
+
 /* Input base styles */
 .input-base {
   font-family: var(--font-body);

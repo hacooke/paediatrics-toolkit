@@ -337,18 +337,18 @@
   });
 </script>
 
-<div class="flex flex-col min-h-[100dvh] bg-canvas">
-  <header class="flex items-center justify-between px-4 py-4 bg-canvas sticky top-0 z-header">
+<div class="flex flex-col min-h-dvh bg-canvas">
+  <header class="flex items-center justify-between px-4 py-3 bg-canvas/95 backdrop-blur-sm sticky top-0 z-header">
     <div class="flex flex-col">
       <span class="text-xs font-extrabold uppercase tracking-wider ink-secondary">YOUR PAEDIATRIC TOOLKIT</span>
       <a href="#/" class="font-display text-2xl font-bold tracking-tight ink-primary interactive" aria-label="PaedsKit — Home">PaedsKit</a>
     </div>
-    <div class="w-12 h-12 rounded-[13px] flex items-center justify-center flex-shrink-0" style="background: #FAF5EC;">
-      <img src="/pwa-192x192.png" alt="" class="w-10 h-10" style="scale: 0.9;"/>
+    <div class="w-10 h-10 rounded-[11px] flex items-center justify-center shrink-0" style="background: #FAF5EC;">
+      <img src="/pwa-192x192.png" alt="" class="w-8 h-8" style="scale: 0.9;"/>
     </div>
   </header>
 
-  <main class="flex-1 px-4 py-6 flex flex-col gap-6">
+  <main class="flex-1 px-4 py-3 flex flex-col gap-4">
     {#if $currentRoute.route === 'home'}
       <section class="flex-1 flex flex-col gap-4">
         <div class="flex items-center justify-between">
