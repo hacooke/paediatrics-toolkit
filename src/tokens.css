@@ -29,42 +29,61 @@
    * Tint derived: color-mix(in oklab, var(--tone-*-bg) 65%, white)
    * ======================================================================== */
 
-  /* 1. Sunny Yellow — Maintenance Fluids / Visits */
+/* 1. Sunny Yellow */
   --tone-yellow-bg: #FEF08A;
   --tone-yellow-ink: #713F12;
   --tone-yellow-accent: #FACC15;
+  --tone-yellow-vivid: #D97706; /* amber-600 for warm gold richness */
   --tone-yellow-tint: color-mix(in oklab, #FEF08A 65%, white);
 
-  /* 2. Mint Green — Neonatal Jaundice / Meds */
+  /* 2. Mint Green */
   --tone-mint-bg: #BBF7D0;
   --tone-mint-ink: #14532D;
   --tone-mint-accent: #4ADE80;
+  --tone-mint-vivid: #16A34A;
   --tone-mint-tint: color-mix(in oklab, #BBF7D0 65%, white);
 
-  /* 3. Sky Blue — BP Percentile / Labs */
+  /* 3. Sky Blue */
   --tone-sky-bg: #BAE6FD;
   --tone-sky-ink: #0C4A6E;
   --tone-sky-accent: #38BDF8;
+  --tone-sky-vivid: #0284C7;
   --tone-sky-tint: color-mix(in oklab, #BAE6FD 65%, white);
 
-  /* 4. Lavender Purple — Growth Charts / Telehealth */
+  /* 4. Lavender Purple */
   --tone-lavender-bg: #E9D5FF;
   --tone-lavender-ink: #581C87;
   --tone-lavender-accent: #C084FC;
+  --tone-lavender-vivid: #9333EA;
   --tone-lavender-tint: color-mix(in oklab, #E9D5FF 65%, white);
 
-  /* 5. Bubblegum Pink — Paracetamol Overdose / Vitals */
+  /* 5. Bubblegum Pink */
   --tone-pink-bg: #FBCFE8;
   --tone-pink-ink: #831843;
   --tone-pink-accent: #F472B6;
+  --tone-pink-vivid: #DB2777;
   --tone-pink-tint: color-mix(in oklab, #FBCFE8 65%, white);
 
-  /* 6. Peach Coral — Weight Loss / WET FLAG */
+  /* 6. Peach Coral */
   --tone-peach-bg: #FED7AA;
   --tone-peach-ink: #7C2D12;
   --tone-peach-accent: #FB923C;
+  --tone-peach-vivid: #EA580C;
   --tone-peach-tint: color-mix(in oklab, #FED7AA 65%, white);
 
+  /* 7. Coral Red */
+  --tone-coral-bg: #FECACA;
+  --tone-coral-ink: #7F1D1D;
+  --tone-coral-accent: #F87171;
+  --tone-coral-vivid: #DC2626;
+  --tone-coral-tint: color-mix(in oklab, #FECACA 65%, white);
+
+  /* 8. Periwinkle Indigo */
+  --tone-indigo-bg: #C7D2FE;
+  --tone-indigo-ink: #312E81;
+  --tone-indigo-accent: #818CF8;
+  --tone-indigo-vivid: #4F46E5;
+  --tone-indigo-tint: color-mix(in oklab, #C7D2FE 65%, white);
   /* ========================================================================
    * System Feedback States — from design doc
    * ======================================================================== */
@@ -240,6 +259,7 @@ body {
 .tone-lavender { background: var(--tone-lavender-bg); color: var(--tone-lavender-ink); }
 .tone-pink { background: var(--tone-pink-bg); color: var(--tone-pink-ink); }
 .tone-peach { background: var(--tone-peach-bg); color: var(--tone-peach-ink); }
+.tone-coral { background: var(--tone-coral-bg); color: var(--tone-coral-ink); }
 
 /* Feedback tone classes */
 .tone-success { background: var(--feedback-success-bg); color: var(--feedback-success-ink); }
@@ -253,6 +273,7 @@ body {
 .accent-lavender { background: var(--tone-lavender-accent); color: white; }
 .accent-pink { background: var(--tone-pink-accent); color: white; }
 .accent-peach { background: var(--tone-peach-accent); color: white; }
+.accent-coral { background: var(--tone-coral-accent); color: white; }
 
 .accent-success { background: var(--feedback-success-accent); color: white; }
 .accent-warning { background: var(--feedback-warning-accent); color: white; }

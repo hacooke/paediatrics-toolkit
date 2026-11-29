@@ -20,10 +20,10 @@
       id: 'maintenance-fluids',
       title: 'Maintenance Fluids',
       subtitle: 'Holliday-Segar',
-      container: '#FEF08A',
-      badge: '#FACC15',
-      ink: '#713F12',
-      blob: '#F59E0B',
+      container: '#BAE6FD',
+      badge: '#38BDF8',
+      ink: '#0C4A6E',
+      blob: '#0284C7',
       blobPos: blobPositions[0],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -58,10 +58,10 @@
       id: 'neonatal-jaundice',
       title: 'Neonatal Jaundice',
       subtitle: 'Bilirubin',
-      container: '#BBF7D0',
-      badge: '#4ADE80',
-      ink: '#14532D',
-      blob: '#22C55E',
+      container: '#FEF08A',
+      badge: '#FACC15',
+      ink: '#713F12',
+      blob: '#F59E0B',
       blobPos: blobPositions[1],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
@@ -79,10 +79,10 @@
       id: 'bp-percentile',
       title: 'BP Percentile',
       subtitle: 'Age/Height',
-      container: '#BAE6FD',
-      badge: '#38BDF8',
-      ink: '#0C4A6E',
-      blob: '#0284C7',
+      container: '#FBCFE8',
+      badge: '#F472B6',
+      ink: '#831843',
+      blob: '#DB2777',
       blobPos: blobPositions[2],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
@@ -110,10 +110,10 @@
       id: 'growth-charts',
       title: 'Growth Charts',
       subtitle: 'WHO/CDC',
-      container: '#E9D5FF',
-      badge: '#C084FC',
-      ink: '#581C87',
-      blob: '#9333EA',
+      container: '#FED7AA',
+      badge: '#FB923C',
+      ink: '#7C2D12',
+      blob: '#EA580C',
       blobPos: blobPositions[3],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -173,10 +173,10 @@
       id: 'paracetamol-overdose',
       title: 'Paracetamol OD',
       subtitle: 'Rumack-Matthew',
-      container: '#FBCFE8',
-      badge: '#F472B6',
-      ink: '#831843',
-      blob: '#DB2777',
+      container: '#E9D5FF',
+      badge: '#C084FC',
+      ink: '#581C87',
+      blob: '#9333EA',
       blobPos: blobPositions[4],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
@@ -239,10 +239,10 @@
       id: 'weight-loss',
       title: '% Weight Loss',
       subtitle: 'Newborn',
-      container: '#FED7AA',
-      badge: '#FB923C',
-      ink: '#7C2D12',
-      blob: '#EA580C',
+      container: '#BBF7D0',
+      badge: '#4ADE80',
+      ink: '#14532D',
+      blob: '#22C55E',
       blobPos: blobPositions[5],
       icon: `
         <svg class="w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
@@ -362,8 +362,8 @@
       <span class="text-xs font-extrabold uppercase tracking-wider ink-secondary">YOUR PAEDIATRIC TOOLKIT</span>
       <a href="#/" class="font-display text-2xl font-bold tracking-tight ink-primary interactive" aria-label="PaedsKit — Home">PaedsKit</a>
     </div>
-    <div class="w-12 h-12 rounded-[22px] flex items-center justify-center flex-shrink-0" style="background: #FFFBF5;">
-      <img src="/pwa-192x192.png" alt="" class="w-10 h-10" />
+    <div class="w-12 h-12 rounded-[13px] flex items-center justify-center flex-shrink-0" style="background: #FAF5EC;">
+      <img src="/pwa-192x192.png" alt="" class="w-10 h-10" style="scale: 0.9;"/>
     </div>
   </header>
 
