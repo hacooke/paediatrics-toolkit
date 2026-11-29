@@ -337,6 +337,84 @@ body {
   min-width: var(--touch-target-min);
 }
 
+/* ========================================================================
+ * Material You Tile Component (Candy Tonal)
+ * Specific spring physics & geometry for feature tiles
+ * ======================================================================== */
+
+/* Tile container — squircle, tonal bg/ink, spring physics */
+.m3-tile {
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  border: none;
+  transition:
+    transform 0.32s var(--ease-spring),
+    background-color 0.25s ease,
+    filter 0.25s ease;
+  background-color: var(--bg);
+  color: var(--ink);
+  aspect-ratio: 1.08 / 1;
+}
+
+.m3-tile:active {
+  transform: scale(0.94);
+  transition-duration: 0.12s;
+}
+
+/* Icon pill — accent bg, ink fg, spring rotation on hover */
+.m3-icon-pill {
+  border-radius: var(--radius-md);
+  transition: transform 0.35s var(--ease-spring);
+  background-color: var(--accent);
+  color: var(--ink);
+}
+
+/* Decorative blobs — vivid tone, organic shapes */
+.tile-blob-1 {
+  position: absolute;
+  right: -16px;
+  top: -16px;
+  width: 72px;
+  height: 72px;
+  border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+  opacity: 0.28;
+  pointer-events: none;
+  transition: transform 0.4s ease;
+  background-color: var(--vivid);
+}
+
+.tile-blob-2 {
+  position: absolute;
+  right: 14px;
+  bottom: -18px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  opacity: 0.2;
+  pointer-events: none;
+  background-color: var(--vivid);
+}
+
+/* Hover lift & blob animation */
+.m3-tile:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.m3-tile:hover .m3-icon-pill {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.m3-tile:hover .tile-blob-1 {
+  transform: rotate(18deg) scale(1.12);
+}
+
+/* Focus accessibility */
+.m3-tile:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 /* Z-index layers */
 .z-header { z-index: 100; }
 .z-modal { z-index: 200; }
