@@ -26,14 +26,5 @@
   <body>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
-
-    <!-- Service Worker Registration -->
-    <script type="module">
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js', { type: 'module' })
-          .then(reg => console.log('SW registered:', reg.scope))
-          .catch(err => console.error('SW registration failed:', err));
-      }
-    </script>
   </body>
 </html>
