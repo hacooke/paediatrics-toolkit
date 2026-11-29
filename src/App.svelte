@@ -77,9 +77,9 @@
         </div>
       </section>
 
-      <section class="bg-container-low rounded-lg p-4 border-l-4 border-[var(--feedback-warning-accent)]">
+      <section class="bg-container-low rounded-lg p-4 border-l-4 border-[var(--tone-sky-accent)]">
         <div class="flex items-start gap-3">
-          <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--feedback-warning-ink);">
+          <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tone-sky-ink);">
             <circle cx="12" cy="12" r="10" />
             <path d="M12 16v-4" />
             <path d="M12 8h.01" />

@@ -1,11 +1,13 @@
 <script lang="ts">
+  import type { SvelteComponent } from 'svelte';
+
   interface Props {
     class?: string;
   }
   let { class: className = '' }: Props = $props();
 </script>
 
-<svg class="w-14 h-14 {className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class="{className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="M 8.2 10.6 C 8.2 8.6, 9.6 7.5, 10.6 6.8 L 13.4 6.8 C 14.4 7.5, 15.8 8.6, 15.8 10.6 L 15.8 17.8 C 15.8 18.8, 15.1 19.6, 13.9 19.6 L 10.1 19.6 C 8.9 19.6, 8.2 18.8, 8.2 17.8 Z" />
   <rect x="10.6" y="5.0" width="2.8" height="1.8" rx="0.25" stroke-width="0.6" />
   <line x1="10.3" y1="5.9" x2="13.7" y2="5.9" stroke-width="0.55" />

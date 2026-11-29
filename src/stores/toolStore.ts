@@ -53,7 +53,9 @@ export async function saveToolEntry(entry: Omit<ToolEntry, 'id' | 'createdAt' | 
     updatedAt: now,
   };
   if (payload.id) {
-    await db.entries.update(payload.id, payload);
+    // Dexie update expects a partial object, not the full entity
+    const { id, createdAt, ...updateData } = payload;
+    await db.entries.update(payload.id, updateData);
     return payload.id;
   }
   return await db.entries.add(payload);
@@ -89,9 +91,13 @@ export async function deleteToolEntry(id: number): Promise<void> {
 /** Clear all entries for a tool (or all if toolId not provided) */
 export async function clearToolData(toolId?: string): Promise<number> {
   if (toolId) {
-    return await db.entries.where('toolId').equals(toolId).delete();
+    const count = await db.entries.where('toolId').equals(toolId).count();
+    await db.entries.where('toolId').equals(toolId).delete();
+    return count;
   }
-  return await db.entries.clear();
+  const count = await db.entries.count();
+  await db.entries.clear();
+  return count;
 }
 
 /** Get app settings */

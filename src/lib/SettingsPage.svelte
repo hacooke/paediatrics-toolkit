@@ -27,6 +27,16 @@
       clearing = false;
     }
   }
+
+  function onRetentionChange(e: Event) {
+    const target = e.target as HTMLSelectElement;
+    handleUpdate('dataRetentionDays', Number(target.value));
+  }
+
+  function onReducedMotionChange(e: Event) {
+    const target = e.target as HTMLInputElement;
+    handleUpdate('reducedMotion', target.checked);
+  }
 </script>
 
 <div class="card-base tone-sky p-6 flex flex-col gap-6">
@@ -38,7 +48,7 @@
         <p class="font-medium ink-primary">Data Retention</p>
         <p class="text-caption ink-secondary">Auto-delete entries older than this many days</p>
       </div>
-      <select class="input-base w-auto" bind:value={settings.dataRetentionDays} onchange={(e) => handleUpdate('dataRetentionDays', Number(e.target.value))}>
+      <select class="input-base w-auto" bind:value={settings.dataRetentionDays} onchange={onRetentionChange}>
         <option value={30}>30 days</option>
         <option value={90}>90 days</option>
         <option value={180}>180 days</option>
@@ -54,7 +64,7 @@
         <p class="text-caption ink-secondary">Disable spring animations and hover lifts</p>
       </div>
       <label class="flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" bind:checked={settings.reducedMotion} onchange={(e) => handleUpdate('reducedMotion', e.target.checked)} class="w-5 h-5 accent-sky" />
+        <input type="checkbox" bind:checked={settings.reducedMotion} onchange={onReducedMotionChange} class="w-5 h-5 accent-sky" />
         <span class="text-body">Enable</span>
       </label>
     </div>

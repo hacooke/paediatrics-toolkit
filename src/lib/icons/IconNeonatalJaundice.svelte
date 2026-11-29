@@ -1,11 +1,13 @@
 <script lang="ts">
+  import type { SvelteComponent } from 'svelte';
+
   interface Props {
     class?: string;
   }
   let { class: className = '' }: Props = $props();
 </script>
 
-<svg class="w-14 h-14 {className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class="{className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <g transform="translate(2.4, 2.4) scale(0.0375)" fill="currentColor">
     <path d="M312.387,255.699c-14.837,0-29.026-5.825-39.642-16.441c-12.026-12.026-17.905-28.639-16.132-45.581 c0.601-5.738,5.741-9.908,11.479-9.304c5.74,0.6,9.905,5.741,9.304,11.479c-1.114,10.645,2.576,21.08,10.124,28.628 s17.974,11.239,28.627,10.124c5.741-0.6,10.878,3.564,11.479,9.304c0.601,5.739-3.564,10.879-9.304,11.479 C316.339,255.596,314.356,255.699,312.387,255.699z" />
     <path d="M312.712,180.378c-8.286,0.001-16.21-3.254-22.139-9.185c-6.716-6.715-10-15.991-9.01-25.45 c0.6-5.739,5.728-9.9,11.479-9.304c5.739,0.6,9.905,5.74,9.304,11.479c-0.33,3.161,0.764,6.258,3.004,8.497 c2.241,2.241,5.344,3.335,8.498,3.005c5.757-0.612,10.879,3.566,11.479,9.304c0.601,5.74-3.565,10.879-9.304,11.479 C314.917,180.32,313.81,180.378,312.712,180.378z" />
