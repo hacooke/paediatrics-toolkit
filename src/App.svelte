@@ -4,6 +4,8 @@
   import { tools, type ToolConfig } from './lib/tools';
   import ToolPlaceholder from './lib/ToolPlaceholder.svelte';
   import SettingsPage from './lib/SettingsPage.svelte';
+  import SettingsIcon from './lib/icons/Settings.svelte';
+  import { cleanupOldEntries } from './stores/toolStore';
 
   onMount(() => {
     if ('serviceWorker' in navigator) {
@@ -13,9 +15,7 @@
     }
     // Initialize router and run DB cleanup
     const cleanupRouter = initRouter();
-    import('./stores/toolStore').then(({ cleanupOldEntries }) => {
-      cleanupOldEntries().catch(console.error);
-    });
+    cleanupOldEntries().catch(console.error);
     return cleanupRouter;
   });
 </script>
@@ -32,10 +32,7 @@
         class="w-10 h-10 rounded-xl bg-container-low flex items-center justify-center interactive ink-secondary hover:ink-primary"
         aria-label="Settings"
       >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3" />
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-        </svg>
+        <SettingsIcon />
       </button>
       <div class="w-10 h-10 rounded-[11px] flex items-center justify-center shrink-0 bg-container-low">
         <img src="/pwa-192x192.png" alt="" class="w-8 h-8" style="scale: 0.9;" />
@@ -67,7 +64,7 @@
               <div
                 class="m3-icon-pill w-16 h-16 flex items-center justify-center shrink-0 relative z-10 shadow-xs"
               >
-                {@html tool.icon}
+                <svelte:component this={tool.icon} class="w-14 h-14" />
               </div>
 
               <!-- Title + subtitle (bottom-left) -->
@@ -80,16 +77,16 @@
         </div>
       </section>
 
-      <section data-tone="sky" class="rounded-lg p-4 border-l-4 border-[var(--accent)]">
+      <section class="bg-container-low rounded-lg p-4 border-l-4 border-[var(--feedback-warning-accent)]">
         <div class="flex items-start gap-3">
-          <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--ink);">
+          <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--feedback-warning-ink);">
             <circle cx="12" cy="12" r="10" />
             <path d="M12 16v-4" />
             <path d="M12 8h.01" />
           </svg>
-          <div class="text-body" style="color: var(--ink);">
-            <p class="font-medium mb-1" style="color: var(--ink);">Your data stays on this device</p>
-            <p style="color: var(--ink);">All calculations and saved entries are stored locally in your browser. Nothing is sent to any server. Clear data anytime from Settings.</p>
+          <div class="text-body ink-secondary">
+            <p class="font-medium ink-primary mb-1">Your data stays on this device</p>
+            <p>All calculations and saved entries are stored locally in your browser. Nothing is sent to any server. Clear data anytime from Settings.</p>
           </div>
         </div>
       </section>

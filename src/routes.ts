@@ -4,7 +4,7 @@
  * Single source of truth: src/lib/tools.ts
  */
 
-import { tools, type AppRoute } from './lib/tools';
+import { tools, appRoutes, type AppRoute } from './lib/tools';
 
 // Build route patterns from tools config (single source of truth)
 const toolRoutePatterns = tools.map(tool => ({
@@ -41,20 +41,12 @@ export function getPathname(): string {
   return hash || window.location.pathname;
 }
 
-/** Derive path from routePatterns (single source of truth) */
+/** Derive path from appRoutes (single source of truth) */
 function routeToPath(route: AppRoute, params?: Record<string, string>): string {
-  // Find the pattern for this route
-  const entry = routePatterns.find(p => p.route === route);
+  const entry = appRoutes.find(r => r.route === route);
   if (!entry) return '/';
 
-  // For static routes (no params), extract the base path from the regex
-  const staticRoutes: Record<AppRoute, string> = {
-    home: '/',
-    settings: '/settings',
-    ...Object.fromEntries(tools.map(t => [`tools/${t.id}` as AppRoute, `/tools/${t.id}`])),
-  } as Record<AppRoute, string>;
-
-  let path = staticRoutes[route] || '/';
+  let path = entry.path;
 
   // Replace params if any (future-proofing for dynamic routes)
   if (params) {
