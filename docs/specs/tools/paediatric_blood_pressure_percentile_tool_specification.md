@@ -22,6 +22,7 @@
   * Displays the normative BP distribution curve/bands for the given sex, age, and height.
   * Plots a clear marker indicating where the patient's input BP falls.
   * Explicitly labels which percentile bands the reading falls between.
+    * Include estimate of exact percentile based on curve (marked as an estimate).
 * **Colour-Coded Hypertension Classification:**
 
 | BP Percentile | Colour Code |

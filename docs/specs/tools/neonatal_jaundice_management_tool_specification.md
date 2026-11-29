@@ -31,6 +31,7 @@
 ## 5. Data Persistence (Open Requirement)
 * Clinicians frequently return the next day to enter follow-up bilirubin values for the same patient.
 * **Technical Consideration:** Determine whether to implement local browser storage/cookies or an exportable/importable local data file (ensuring patient confidentiality/no PII stored insecurely).
+  * Note: this has been determined not necessary, at least for initial implementation, to ensure compliance with guidelines
 
 ## 6. References
 * [NICE Guideline CG98: Jaundice in newborn babies under 28 days – Measuring and monitoring bilirubin thresholds before and during phototherapy](https://www.nice.org.uk/guidance/cg98/chapter/Recommendations#measuring-and-monitoring-bilirubin-thresholds-before-and-during-phototherapy)

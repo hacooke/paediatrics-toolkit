@@ -28,4 +28,4 @@ The UI should remain minimal and display the calculated $\%WL$ prominently insid
 * **Full UI Simple:** Keep the layout clean and single-screen—input boxes (`BW`, `CW`) alongside a prominent, colour-coded output card displaying `% WL`.
 
 ## 6. References
-* *No specific URL provided in initial notes; ensure local/NICE neonatal weight loss guideline reference is added to the screen footer.*
+* [Faltering growth in children -- NICE](https://www.nice.org.uk/guidance/ng75/documents/guideline-appendix)

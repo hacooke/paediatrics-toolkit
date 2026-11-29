@@ -27,4 +27,5 @@
 * **Adrenaline Unit Convention:** The microgram unit for Adrenaline **must ALWAYS be displayed as `mcg`** rather than $\mu\text{g}$ (per clinical convention for medics to prevent dosing errors).
 
 ## 5. References
-* Resuscitation Council UK (RCUK) Paediatric Advanced Life Support / WETFLAG Guidelines *(ensure official guideline reference is displayed on screen)*.
+* [wetflag.com](https://wetflag.com/)
+* [Resuscitation Council UK](https://www.resus.org.uk/professional-library/faqs/faqs-advanced-life-support)

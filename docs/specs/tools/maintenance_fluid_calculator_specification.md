@@ -8,7 +8,7 @@
 | Input Field | Type | Required | Notes |
 | :--- | :--- | :--- | :--- |
 | **Weight** | Numeric ($\text{kg}$) | Yes | Patient body weight in kilograms |
-| **Maintenance Percentage** | Preset Radio + Numeric ($\%$) | Yes | Quick-select presets for **Full ($100\%$)** or **Half ($50\%$)**, plus an **Other** option allowing custom percentage entry |
+| **Maintenance Percentage** | Preset Radio + Numeric ($\%$) | Yes | Quick-select presets for **Full ($100\%$)** or **Half ($50\%$)**, plus an **Other** option allowing custom percentage entry (not required to be less than 100%) |
 
 ## 3. Calculation Logic
 First, calculate the $100\%$ daily maintenance fluid volume ($V_{100}$) using the **Holliday-Segar formula**:
@@ -30,3 +30,4 @@ $$\text{Hourly Rate} = \frac{\text{Total Volume per Day}}{24}$$
 
 ## 5. References
 * Standard Holliday-Segar Paediatric Maintenance Fluid Guidelines *(ensure official guideline link is displayed on screen)*.
+* [NICE guideline](https://www.nice.org.uk/guidance/ng29/chapter/recommendations)
