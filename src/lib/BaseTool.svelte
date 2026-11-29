@@ -1,12 +1,11 @@
 <script lang="ts" generics="TInput extends Record<string, unknown>, TOutput extends Record<string, unknown>">
   import { onMount, type Snippet } from 'svelte';
-  import { saveToolEntry, getLatestToolEntry, type ToolEntry } from '../stores/toolStore';
+  import { saveToolEntry, getLatestToolEntry } from '../stores/toolStore';
 
-  interface Props {
+  interface _Props {
     toolId: string;
     title: string;
     toneClass: string;
-    accentClass: string;
     icon: string;
     defaultInput: TInput;
     compute: (input: TInput) => TOutput;
@@ -16,9 +15,10 @@
     children: Snippet<[TInput, TOutput, string[], (key: keyof TInput, value: unknown) => void]>;
   }
 
-  let { toolId, title, toneClass, accentClass, icon, defaultInput, compute, validate, patientId, autoSave = true, children } = $props();
+  let { toolId, title, toneClass, icon, defaultInput, compute, validate, patientId, autoSave = true, children } = $props();
 
-  // Reactive state
+  // Reactive state - initialize with defaultInput; onMount restores saved data if present
+  // svelte-ignore state_referenced_locally
   let input = $state.raw<TInput>({ ...defaultInput });
   let output = $derived.by(() => compute(input));
   let errors = $derived.by(() => validate ? validate(input) : []);
@@ -64,7 +64,8 @@
   <!-- Header -->
   <header class="flex items-start justify-between gap-4">
     <div class="flex items-center gap-3">
-      <div class="w-12 h-12 rounded-md bg-white/65 flex items-center justify-center flex-shrink-0" style="background: var(--tint, var(--surface-container-low));">
+      <div class="rounded-md bg-white/65 flex items-center justify-center shrink-0 size-12" style="background: var(--tint, var(--surface-container-low));">
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -->
         {@html icon}
       </div>
       <div>
@@ -74,12 +75,12 @@
         {/if}
       </div>
     </div>
-    <div class="flex items-center gap-2 flex-shrink-0">
+    <div class="flex items-center gap-2 shrink-0">
       <button class="btn-base accent-pink" onclick={handleSave} aria-label="Save entry">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 3v2.25m9.289 10.289l-1.591 1.591M20.25 10.5H4.875m0 0l-3 3m3-3l3 3M3.75 15.25a6.002 6.002 0 0 1 12 0v3.5a6 6 0 0 1-12 0v-3.5z" /></svg>
+        <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 3v2.25m9.289 10.289l-1.591 1.591M20.25 10.5H4.875m0 0l-3 3m3-3l3 3M3.75 15.25a6.002 6.002 0 0 1 12 0v3.5a6 6 0 0 1-12 0v-3.5z" /></svg>
       </button>
       <button class="btn-base" style="background: var(--ink-muted); color: white;" onclick={handleClear} aria-label="Clear saved data">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M6 6l12 12" /></svg>
+        <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
     </div>
   </header>
@@ -88,7 +89,7 @@
   {#if errors.length > 0}
     <div class="tone-warning rounded-md p-3 text-sm" role="alert">
       <ul class="list-disc list-inside space-y-1">
-        {#each errors as error}
+        {#each errors as error (error)}
           <li>{error}</li>
         {/each}
       </ul>

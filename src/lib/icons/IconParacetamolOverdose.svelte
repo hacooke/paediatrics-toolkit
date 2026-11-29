@@ -1,6 +1,4 @@
 <script lang="ts">
-  import type { SvelteComponent } from 'svelte';
-
   interface Props {
     class?: string;
   }

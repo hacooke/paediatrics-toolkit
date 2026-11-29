@@ -5,7 +5,7 @@
  */
 
 import type { Component } from 'svelte';
-import { toolsData, type Tone, type BlobPositions, type ToolData } from './tools-data';
+import { toolsData, type Tone, type BlobPositions } from './tools-data';
 
 import IconMaintenanceFluids from './icons/IconMaintenanceFluids.svelte';
 import IconNeonatalJaundice from './icons/IconNeonatalJaundice.svelte';

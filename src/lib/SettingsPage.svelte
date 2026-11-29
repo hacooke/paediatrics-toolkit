@@ -10,7 +10,7 @@
     settings = await getSettings();
   });
 
-  async function handleUpdate(key: keyof AppSettings, value: any) {
+  async function handleUpdate(key: keyof AppSettings, value: unknown) {
     settings = { ...settings, [key]: value };
     await updateSettings({ [key]: value });
   }
@@ -64,7 +64,7 @@
         <p class="text-caption ink-secondary">Disable spring animations and hover lifts</p>
       </div>
       <label class="flex items-center gap-3 cursor-pointer">
-        <input type="checkbox" bind:checked={settings.reducedMotion} onchange={onReducedMotionChange} class="w-5 h-5 accent-sky" />
+        <input type="checkbox" bind:checked={settings.reducedMotion} onchange={onReducedMotionChange} class="accent-sky size-5" />
         <span class="text-body">Enable</span>
       </label>
     </div>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { currentRoute, initRouter, navigate } from './routes';
-  import { tools, type ToolConfig } from './lib/tools';
+  import { tools } from './lib/tools';
   import ToolPlaceholder from './lib/ToolPlaceholder.svelte';
   import SettingsPage from './lib/SettingsPage.svelte';
   import BurgerMenuIcon from './lib/icons/BurgerMenu.svelte';
@@ -29,8 +29,8 @@
         <span class="font-display text-2xl font-bold tracking-tight ink-primary">PaedsKit</span>
       </a>
       <a href="#/" aria-label="PaedsKit — Home">
-        <div class="w-10 h-10 rounded-[11px] flex items-center justify-center shrink-0 bg-container-low">
-          <img src="/pwa-192x192.png" alt="" class="w-8 h-8" style="scale: 0.9;" />
+        <div class="rounded-[11px] flex items-center justify-center shrink-0 bg-container-low size-10">
+          <img src="/pwa-192x192.png" alt="" class="size-8" style="scale: 0.9;" />
         </div>
       </a>
     {:else}
@@ -42,10 +42,10 @@
       <nav class="flex items-center gap-2">
         <button
           onclick={() => navigate('settings')}
-          class="w-10 h-10 flex items-center justify-center interactive ink-secondary hover:ink-primary"
+          class="flex items-center justify-center interactive ink-secondary hover:ink-primary size-10"
           aria-label="Settings"
         >
-          <BurgerMenuIcon class="w-6 h-6" />
+          <BurgerMenuIcon class="size-6" />
         </button>
       </nav>
     {/if}
@@ -60,7 +60,7 @@
         </div>
 
         <div class="grid grid-cols-2 gap-4">
-          {#each tools as tool}
+          {#each tools as tool (tool.id)}
             <a
               href="#/tools/{tool.id}"
               class="m3-tile relative overflow-hidden flex flex-col justify-between p-4 touch-target"
@@ -73,9 +73,9 @@
 
               <!-- Icon pill (top-left) -->
               <div
-                class="m3-icon-pill w-16 h-16 flex items-center justify-center shrink-0 relative z-10 shadow-xs"
+                class="m3-icon-pill flex items-center justify-center shrink-0 relative z-10 shadow-xs size-16"
               >
-                <svelte:component this={tool.icon} class="w-14 h-14" />
+                <svelte:component this={tool.icon} class="size-14" />
               </div>
 
               <!-- Title + subtitle (bottom-left) -->
@@ -88,9 +88,9 @@
         </div>
       </section>
 
-      <section class="bg-container-low rounded-lg p-4 border-l-4 border-[var(--tone-sky-accent)]">
+      <section class="bg-container-low rounded-lg p-4 border-l-4 border-(--tone-sky-accent)">
         <div class="flex items-start gap-3">
-          <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tone-sky-ink);">
+          <svg class="mt-0.5 shrink-0 size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tone-sky-ink);">
             <circle cx="12" cy="12" r="10" />
             <path d="M12 16v-4" />
             <path d="M12 8h.01" />
@@ -109,7 +109,7 @@
   </main>
 
   <!-- Persistent footer with clinical disclaimer on EVERY page (per spec §3) -->
-  <footer class="px-4 py-4 bg-container border-t" style="border-color: var(--surface-container-low);">
+  <footer class="bg-container border-t p-4" style="border-color: var(--surface-container-low);">
     <p class="text-caption ink-muted text-center">
       Always verify results against official clinical guidelines.
       <br />
