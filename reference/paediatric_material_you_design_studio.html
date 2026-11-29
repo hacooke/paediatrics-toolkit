@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paediatric Material You — Candy Tonal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f6f3ee;
+      color: #292524;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Phone Screen - now the root element */
+    .phone-screen {
+      width: 375px;
+      max-width: 100%;
+      height: 812px;
+      border-radius: 40px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: #FFFBF5;
+      color: #1C1917;
+      box-shadow:
+        0 32px 64px -16px rgba(41, 37, 36, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.14) inset,
+        0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Dynamic Island */
+    .dynamic-island {
+      width: 108px;
+      height: 28px;
+      background: #141211;
+      border-radius: 9999px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+    }
+
+    .dynamic-island-lens {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #1e1b4b 65%, #000 100%);
+    }
+
+    /* Material You Tile Physics */
+    .m3-tile {
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+      border: none;
+      transition:
+        transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.25s ease,
+        filter 0.25s ease;
+      cursor: pointer;
+    }
+
+    .m3-tile:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .m3-tile:active {
+      transform: scale(0.94);
+      transition-duration: 0.12s;
+    }
+
+    .m3-icon-pill {
+      border-radius: 20px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .m3-tile:hover .m3-icon-pill {
+      transform: rotate(-6deg) scale(1.08);
+    }
+
+    /* Decorative blobs inside tiles */
+    .tile-blob-1 {
+      position: absolute;
+      right: -16px;
+      top: -16px;
+      width: 72px;
+      height: 72px;
+      border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+      opacity: 0.28;
+      pointer-events: none;
+      transition: transform 0.4s ease;
+    }
+
+    .tile-blob-2 {
+      position: absolute;
+      right: 14px;
+      bottom: -18px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .m3-tile:hover .tile-blob-1 {
+      transform: rotate(18deg) scale(1.12);
+    }
+
+    /* Bottom Sheet */
+    .phone-sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.32);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .phone-sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .phone-bottom-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      border-top-left-radius: 34px;
+      border-top-right-radius: 34px;
+      padding: 14px 22px 28px 22px;
+      transform: translateY(105%);
+      transition: transform 0.38s cubic-bezier(0.34, 1.45, 0.64, 1);
+      box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.12);
+    }
+
+    .phone-bottom-sheet.open {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-amber-950">
+  <div id="screenMount"></div>
+
+  <script>
+    const PALETTE = {
+      canvasBg: '#FFFBF5',
+      headerText: '#1C1917',
+      subText: '#57534E',
+      pillBg: '#FDE68A',
+      pillText: '#78350F',
+      pillDot: '#D97706',
+      avatarBg: '#FDBA74',
+      avatarText: '#7C2D12',
+      navBg: '#F5EFE6',
+      navActiveBg: '#FDE68A',
+      navActiveText: '#78350F',
+      navInactiveText: '#78716C',
+      tiles: [
+        {
+          id: 'visits',
+          title: 'My Visits',
+          subtitle: 'Tue · 10:00 AM',
+          container: '#FEF08A',
+          badge: '#FACC15',
+          ink: '#713F12',
+          blob: '#F59E0B',
+          sheetHeadline: 'Next Checkup with Dr. Maya!',
+          sheetBody: 'Tuesday, Dec 1 at 10:00 AM · Sunshine Clinic Room 4. Remember to bring Leo\'s favourite dinosaur sticker book!',
+          sheetCta: 'Confirm Visit & Earn 1 Star'
+        },
+        {
+          id: 'meds',
+          title: 'Yummy Meds',
+          subtitle: 'Next dose 4 PM',
+          container: '#BBF7D0',
+          badge: '#4ADE80',
+          ink: '#14532D',
+          blob: '#22C55E',
+          sheetHeadline: 'Berry Bubble Syrup (5 mL)',
+          sheetBody: '2 doses taken today! Next yummy spoonful is scheduled for 4:00 PM after snack time.',
+          sheetCta: 'Log Dose Taken (+1 Sticker)'
+        },
+        {
+          id: 'tests',
+          title: 'Super Tests',
+          subtitle: '2 stickers earned!',
+          container: '#BAE6FD',
+          badge: '#38BDF8',
+          ink: '#0C4A6E',
+          blob: '#0284C7',
+          sheetHeadline: 'All Super Lab Results Look Great!',
+          sheetBody: 'Vitamin D and Iron levels are right in the superhero zone. Leo unlocked the Brave Explorer badge!',
+          sheetCta: 'View Kid-Friendly Summary'
+        },
+        {
+          id: 'video',
+          title: 'Video Doctor',
+          subtitle: 'Dr. Maya online',
+          container: '#E9D5FF',
+          badge: '#C084FC',
+          ink: '#581C87',
+          blob: '#9333EA',
+          sheetHeadline: 'Wave Hello to Dr. Maya',
+          sheetBody: 'Start a cozy video chat from your couch. Wait time is under 2 minutes with our paediatric care team.',
+          sheetCta: 'Start Video Check-In'
+        },
+        {
+          id: 'vitals',
+          title: 'Heart Beat',
+          subtitle: '112 cm · Growing!',
+          container: '#FBCFE8',
+          badge: '#F472B6',
+          ink: '#831843',
+          blob: '#DB2777',
+          sheetHeadline: 'Leo\'s Growth & Heart Rhythm',
+          sheetBody: 'Height: 112 cm (+2 cm since autumn!) · Resting Heart Rate: 88 bpm (Happy & Healthy).',
+          sheetCta: 'Update Height & Weight'
+        },
+        {
+          id: 'help',
+          title: 'Quick Help',
+          subtitle: '24/7 Nurse line',
+          container: '#FED7AA',
+          badge: '#FB923C',
+          ink: '#7C2D12',
+          blob: '#EA580C',
+          sheetHeadline: '24/7 Paediatric Nurse & Urgent Care',
+          sheetBody: 'Need advice on a tummy ache, fever, or bumped knee? Speak to a paediatric nurse in 60 seconds.',
+          sheetCta: 'Call Paediatric Nurse Now'
+        }
+      ]
+    };
+
+    function getPaediatricSvg(tileId) {
+      switch (tileId) {
+        case 'visits':
+          return `
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="4" />
+              <path d="M8 2v4M16 2v4M3 9h18" />
+              <path d="M12 11.8l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.3 1.1-2.2z" fill="currentColor" fill-opacity="0.25" />
+            </svg>`;
+        case 'meds':
+          return `
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2" width="10" height="4" rx="1.5" />
+              <rect x="5" y="6" width="14" height="15" rx="4" />
+              <path d="M12 10.5v6M9 13.5h6" stroke-width="2.4" />
+              <circle cx="19.5" cy="4.5" r="1" fill="currentColor" stroke="none" />
+              <circle cx="4.5" cy="3.5" r="0.8" fill="currentColor" stroke="none" />
+            </svg>`;
+        case 'tests':
+          return `
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6" />
+              <path d="M10 3v6l-4.2 7.2A3 3 0 0 0 8.4 21h7.2a3 3 0 0 0 2.6-4.8L14 9V3" />
+              <path d="M7.5 15.5h9" />
+              <circle cx="10.5" cy="18" r="1" fill="currentColor" stroke="none" />
+              <circle cx="13.8" cy="17.2" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="12.5" r="0.8" fill="currentColor" stroke="none" />
+            </svg>`;
+        case 'video':
+          return `
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="15" height="14" rx="4" />
+              <path d="M17 10l5-3v10l-5-3v-4z" />
+              <circle cx="7.5" cy="10.5" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="11.5" cy="10.5" r="0.8" fill="currentColor" stroke="none" />
+              <path d="M7.5 13.5a2.5 2.5 0 0 0 4 0" />
+            </svg>`;
+        case 'vitals':
+          return `
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19.5 12.6L12 20l-7.5-7.4a5 5 0 1 1 7.5-6.6 5 5 0 1 1 7.5 6.6z" fill="currentColor" fill-opacity="0.14" />
+              <path d="M6.5 12h2.5l1.3-2.4 2.4 4.8 1.3-2.4h3.5" />
+            </svg>`;
+        case 'help':
+          return `
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.4 5.6a4.2 4.2 0 0 0-6 0l-6.8 6.8a4.2 4.2 0 1 0 6 6l6.8-6.8a4.2 4.2 0 0 0 0-6z" />
+              <path d="M9.5 9.5l5 5M14.5 9.5l-5 5" stroke-opacity="0.45" />
+              <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+            </svg>`;
+        default:
+          return '';
+      }
+    }
+
+    function buildScreenHTML() {
+      const p = PALETTE;
+
+      const tilesMarkup = p.tiles
+        .map(
+          (tile, idx) => `
+          <button
+            type="button"
+            onclick="openPhoneSheet(${idx})"
+            style="background-color: ${tile.container}; color: ${tile.ink};"
+            class="m3-tile aspect-[1.08/1] p-3.5 flex flex-col justify-between text-left focus:outline-none"
+          >
+            <div class="tile-blob-1" style="background-color: ${tile.blob};"></div>
+            <div class="tile-blob-2" style="background-color: ${tile.blob};"></div>
+
+            <div
+              style="background-color: ${tile.badge}; color: ${tile.ink};"
+              class="m3-icon-pill w-11 h-11 flex items-center justify-center shrink-0 relative z-10 shadow-xs"
+            >
+              ${getPaediatricSvg(tile.id)}
+            </div>
+
+            <div class="relative z-10">
+              <div class="font-display text-[15px] font-bold leading-tight tracking-tight">
+                ${tile.title}
+              </div>
+              <div class="text-[11px] font-bold opacity-80 mt-0.5 truncate">
+                ${tile.subtitle}
+              </div>
+            </div>
+          </button>
+        `
+        )
+        .join('');
+
+      return `
+        <div class="phone-screen" id="screen">
+
+          <div class="pt-3 pb-1.5 px-6 flex items-center justify-between text-xs font-extrabold select-none shrink-0" style="color: ${p.headerText};">
+            <span>9:41</span>
+            <div class="dynamic-island">
+              <div class="dynamic-island-lens"></div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="2" y="14" width="3" height="6" rx="1" />
+                <rect x="7" y="11" width="3" height="9" rx="1" />
+                <rect x="12" y="7" width="3" height="13" rx="1" />
+                <rect x="17" y="3" width="3" height="17" rx="1" />
+              </svg>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="7" width="17" height="10" rx="2.5" />
+                <rect x="4.5" y="9.5" width="12" height="5" rx="1" fill="currentColor" stroke="none" />
+                <path d="M21 10v4" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="flex-1 px-5 pt-2 pb-3 flex flex-col justify-between overflow-y-auto no-scrollbar">
+
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider" style="color: ${p.subText};">
+                    Sunshine Paediatric Care
+                  </p>
+                  <h2 class="font-display text-2xl font-bold tracking-tight mt-0.5 flex items-center gap-1.5">
+                    <span>Hi, Leo!</span>
+                    <span class="text-xl" role="img" aria-label="star">🌟</span>
+                  </h2>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="showInlineBanner('Leo · Age 6 · 12 Gold Stars Collected! ⭐')"
+                  style="background-color: ${p.avatarBg}; color: ${p.avatarText};"
+                  class="w-12 h-12 rounded-2xl flex flex-col items-center justify-center font-display font-bold shadow-xs transition-transform active:scale-90 cursor-pointer"
+                  title="Leo's Profile"
+                >
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="7" cy="6" r="2.5" fill="currentColor" fill-opacity="0.2" />
+                    <circle cx="17" cy="6" r="2.5" fill="currentColor" fill-opacity="0.2" />
+                    <circle cx="12" cy="13" r="7.5" fill="currentColor" fill-opacity="0.15" />
+                    <circle cx="9.5" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+                    <circle cx="14.5" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+                    <path d="M10 15a2.5 2.5 0 0 0 4 0" />
+                  </svg>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onclick="openPhoneSheet(0)"
+                style="background-color: ${p.pillBg}; color: ${p.pillText};"
+                class="w-full px-4 py-2.5 rounded-full flex items-center justify-between text-xs font-extrabold mb-3.5 transition-transform active:scale-[0.98] cursor-pointer"
+              >
+                <div class="flex items-center gap-2 truncate">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${p.pillDot};"></span>
+                  <span class="truncate">Next visit: Tue 10am · Dr. Maya</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-white/60 text-[10px] font-extrabold shrink-0 ml-2">
+                  Age 6
+                </span>
+              </button>
+            </div>
+
+            <div class="my-auto">
+              <div class="flex items-center justify-between mb-2 px-0.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider" style="color: ${p.subText};">
+                  Leo's Health Hub
+                </span>
+                <span class="text-[11px] font-bold" style="color: ${p.subText};">
+                  Tap any card
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 grid-rows-3 gap-3.5">
+                ${tilesMarkup}
+              </div>
+            </div>
+
+            <div
+              id="banner"
+              class="opacity-0 pointer-events-none transition-all duration-200 transform translate-y-1 mt-2 px-3.5 py-2 rounded-full text-[11px] font-extrabold text-center shadow-sm"
+              style="background-color: ${p.pillBg}; color: ${p.pillText};"
+            >
+              Ready!
+            </div>
+          </div>
+
+          <div class="px-5 pb-3 pt-1 shrink-0">
+            <div
+              style="background-color: ${p.navBg};"
+              class="rounded-full p-1.5 flex items-center justify-between"
+            >
+              <button
+                type="button"
+                onclick="setPhoneNav(0, 'Home Hub')"
+                data-nav-idx="0"
+                style="background-color: ${p.navActiveBg}; color: ${p.navActiveText};"
+                class="nav-pill flex-1 py-2 px-3 rounded-full flex items-center justify-center gap-1.5 text-xs font-extrabold transition-all cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z" />
+                </svg>
+                <span>Home</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="setPhoneNav(1, '12 Stickers Unlocked! ⭐')"
+                data-nav-idx="1"
+                style="background-color: transparent; color: ${p.navInactiveText};"
+                class="nav-pill flex-1 py-2 px-3 rounded-full flex items-center justify-center gap-1.5 text-xs font-extrabold transition-all cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8L12 3z" />
+                </svg>
+                <span>Stickers</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="setPhoneNav(2, 'Parent Pin Required 🔒')"
+                data-nav-idx="2"
+                style="background-color: transparent; color: ${p.navInactiveText};"
+                class="nav-pill flex-1 py-2 px-3 rounded-full flex items-center justify-center gap-1.5 text-xs font-extrabold transition-all cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <rect x="4" y="11" width="16" height="10" rx="3" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+                <span>Parents</span>
+              </button>
+            </div>
+
+            <div class="w-28 h-1 rounded-full bg-stone-900/20 mx-auto mt-2"></div>
+          </div>
+
+          <div
+            id="backdrop"
+            onclick="closePhoneSheet()"
+            class="phone-sheet-backdrop"
+          ></div>
+
+          <div
+            id="sheet"
+            class="phone-bottom-sheet"
+            style="background-color: ${p.canvasBg}; color: ${p.headerText};"
+          >
+            <div class="w-10 h-1.5 rounded-full bg-stone-900/20 mx-auto mb-4"></div>
+            <div id="sheet-content"></div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    let bannerTimer = null;
+
+    function initApp() {
+      document.getElementById('screenMount').innerHTML = buildScreenHTML();
+    }
+
+    function openPhoneSheet(tileIdx) {
+      const p = PALETTE;
+      const tile = p.tiles[tileIdx];
+
+      const sheetContent = document.getElementById('sheet-content');
+      sheetContent.innerHTML = `
+        <div
+          style="background-color: ${tile.container}; color: ${tile.ink};"
+          class="p-4 rounded-3xl flex items-center gap-3.5 mb-4"
+        >
+          <div
+            style="background-color: ${tile.badge}; color: ${tile.ink};"
+            class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+          >
+            ${getPaediatricSvg(tile.id)}
+          </div>
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-75">${tile.title}</div>
+            <div class="font-display text-lg font-bold leading-snug">${tile.sheetHeadline}</div>
+          </div>
+        </div>
+
+        <p class="text-xs font-semibold leading-relaxed text-stone-600 mb-5 px-1">
+          ${tile.sheetBody}
+        </p>
+
+        <div class="flex flex-col gap-2">
+          <button
+            type="button"
+            onclick="completeSheetAction('${tile.title}')"
+            style="background-color: ${tile.container}; color: ${tile.ink};"
+            class="w-full py-3.5 px-5 rounded-full font-display font-bold text-sm transition-transform active:scale-95 cursor-pointer shadow-xs"
+          >
+            ${tile.sheetCta}
+          </button>
+          <button
+            type="button"
+            onclick="closePhoneSheet()"
+            class="w-full py-2.5 px-5 rounded-full font-bold text-xs text-stone-500 hover:bg-stone-200/60 transition cursor-pointer"
+          >
+            Back to Home Hub
+          </button>
+        </div>
+      `;
+
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('sheet').classList.add('open');
+    }
+
+    function closePhoneSheet() {
+      document.getElementById('backdrop').classList.remove('open');
+      document.getElementById('sheet').classList.remove('open');
+    }
+
+    function completeSheetAction(moduleTitle) {
+      closePhoneSheet();
+      showInlineBanner(`Awesome! ${moduleTitle} updated 🌟`);
+    }
+
+    function showInlineBanner(message) {
+      const banner = document.getElementById('banner');
+      if (!banner) return;
+      banner.textContent = message;
+      banner.classList.remove('opacity-0', 'translate-y-1');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      if (bannerTimer) clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', 'translate-y-1');
+      }, 2400);
+    }
+
+    function setPhoneNav(navIdx, feedbackText) {
+      const p = PALETTE;
+      const pills = document.querySelectorAll('.nav-pill');
+      pills.forEach((pill, idx) => {
+        if (idx === navIdx) {
+          pill.style.backgroundColor = p.navActiveBg;
+          pill.style.color = p.navActiveText;
+        } else {
+          pill.style.backgroundColor = 'transparent';
+          pill.style.color = p.navInactiveText;
+        }
+      });
+      showInlineBanner(feedbackText);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
