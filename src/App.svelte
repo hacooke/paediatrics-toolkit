@@ -30,7 +30,7 @@
       </a>
       <a href="#/" aria-label="PaedsKit — Home">
         <div class="rounded-[11px] flex items-center justify-center shrink-0 bg-container-low size-10">
-          <img src="/pwa-192x192.png" alt="" class="size-8" style="scale: 0.9;" />
+          <img src={`${import.meta.env.BASE_URL}pwa-192x192.png`} alt="" class="size-8" style="scale: 0.9;" />
         </div>
       </a>
     {:else}
