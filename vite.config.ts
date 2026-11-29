@@ -5,6 +5,7 @@ import { defineConfig } from 'vite'
 import { pwaShortcutsData } from './src/lib/tools-data.ts'
 
 export default defineConfig({
+  base: '/paediatrics-toolkit/',
   plugins: [
     svelte(),
     tailwindcss(),
@@ -19,8 +20,8 @@ export default defineConfig({
         background_color: '#FFFBF5',
         display: 'standalone',
         orientation: 'portrait-primary',
-        scope: '/',
-        start_url: '/',
+        scope: '/paediatrics-toolkit/',
+        start_url: '/paediatrics-toolkit/',
         icons: [
           { src: '/pwa-64x64.png', sizes: '64x64', type: 'image/png', purpose: 'any' },
           { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
