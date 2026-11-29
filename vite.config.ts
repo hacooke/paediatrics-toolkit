@@ -23,10 +23,10 @@ export default defineConfig({
         scope: '/paediatrics-toolkit/',
         start_url: '/paediatrics-toolkit/',
         icons: [
-          { src: '/pwa-64x64.png', sizes: '64x64', type: 'image/png', purpose: 'any' },
-          { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          { src: '/paediatrics-toolkit/pwa-64x64.png', sizes: '64x64', type: 'image/png', purpose: 'any' },
+          { src: '/paediatrics-toolkit/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/paediatrics-toolkit/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/paediatrics-toolkit/maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ],
         categories: ['medical', 'health', 'productivity'],
         screenshots: [],

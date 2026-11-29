@@ -113,6 +113,6 @@ export const pwaShortcutsData = toolsData.map(tool => ({
   name: tool.title,
   short_name: tool.subtitle,
   description: tool.description,
-  url: `/tools/${tool.id}`,
-  icons: [{ src: `/icons/shortcut-${tool.id}.png`, sizes: '192x192' }],
+  url: `/paediatrics-toolkit/tools/${tool.id}`,
+  icons: [{ src: `/paediatrics-toolkit/icons/shortcut-${tool.id}.png`, sizes: '192x192' }],
 }));
