@@ -15,6 +15,7 @@ import IconParacetamolOverdose from './icons/IconParacetamolOverdose.svelte';
 import IconWeightLoss from './icons/IconWeightLoss.svelte';
 import IconWetflag from './icons/IconWetflag.svelte';
 import WeightLossTool from './tools/WeightLossTool.svelte';
+import MaintenanceFluidsTool from './tools/MaintenanceFluidsTool.svelte';
 
 // Re-export plain data
 export {
@@ -30,7 +31,7 @@ export {
   pwaShortcutsData,
 } from './tools-data';
 
-export { WeightLossTool };
+export { WeightLossTool, MaintenanceFluidsTool };
 
 // Export as default for convenience
 export default WeightLossTool;

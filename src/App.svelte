@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { currentRoute, initRouter, navigate } from './routes';
-  import { tools, WeightLossTool } from './lib/tools';
+  import { tools, WeightLossTool, MaintenanceFluidsTool } from './lib/tools';
   import ToolPlaceholder from './lib/ToolPlaceholder.svelte';
   import SettingsPage from './lib/SettingsPage.svelte';
   import BurgerMenuIcon from './lib/icons/BurgerMenu.svelte';
@@ -103,6 +103,8 @@
       </section>
     {:else if $currentRoute.route === 'tools/weight-loss'}
       <WeightLossTool />
+    {:else if $currentRoute.route === 'tools/maintenance-fluids'}
+      <MaintenanceFluidsTool />
     {:else if $currentRoute.route.startsWith('tools/')}
       <ToolPlaceholder tool={tools.find(t => `tools/${t.id}` === $currentRoute.route)!} />
     {:else if $currentRoute.route === 'settings'}

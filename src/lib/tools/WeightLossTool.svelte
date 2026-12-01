@@ -1,5 +1,6 @@
 <script lang="ts">
   import BaseTool from '../BaseTool.svelte';
+  import StepperInput from '../StepperInput.svelte';
 
   // Types
   interface WeightLossInput {
@@ -155,17 +156,17 @@
             <span class="font-display text-lg font-bold">BW</span>
             <span class="text-caption ink-muted">Birth Weight</span>
           </label>
-          <input
+          <StepperInput
             id="birth-weight"
-            type="text"
-            inputmode="decimal"
-            autocomplete="off"
-            class="input-base touch-target"
-            placeholder="e.g. 3500"
+            ariaLabel="Birth weight"
             value={input.birthWeight}
-            oninput={(e: Event) => handleNumericInput('birthWeight', e, setInput)}
-            aria-describedby="birth-weight-hint"
-            aria-invalid={hasErrorFor(errors, ['Birth'])}
+            step={input.birthWeight !== '' && (input.birthWeight.includes('.') || Number(input.birthWeight) < 20) ? 0.05 : 10}
+            min={0}
+            max={10000}
+            placeholder="e.g. 3500"
+            ariaDescribedby="birth-weight-hint"
+            ariaInvalid={hasErrorFor(errors, ['Birth'])}
+            onChange={(val) => setInput('birthWeight', val)}
           />
           {#if hasErrorFor(errors, ['Birth'])}
             <p id="birth-weight-hint" class="text-caption" style="color: var(--feedback-critical-ink);" role="alert">
@@ -182,17 +183,17 @@
             <span class="font-display text-lg font-bold">CW</span>
             <span class="text-caption ink-muted">Current Weight</span>
           </label>
-          <input
+          <StepperInput
             id="current-weight"
-            type="text"
-            inputmode="decimal"
-            autocomplete="off"
-            class="input-base touch-target"
-            placeholder="e.g. 3150"
+            ariaLabel="Current weight"
             value={input.currentWeight}
-            oninput={(e: Event) => handleNumericInput('currentWeight', e, setInput)}
-            aria-describedby="current-weight-hint"
-            aria-invalid={hasErrorFor(errors, ['Current', 'exceed'])}
+            step={input.currentWeight !== '' && (input.currentWeight.includes('.') || Number(input.currentWeight) < 20) ? 0.05 : 10}
+            min={0}
+            max={10000}
+            placeholder="e.g. 3150"
+            ariaDescribedby="current-weight-hint"
+            ariaInvalid={hasErrorFor(errors, ['Current', 'exceed'])}
+            onChange={(val) => setInput('currentWeight', val)}
           />
           {#if hasErrorFor(errors, ['Current', 'exceed'])}
             <p id="current-weight-hint" class="text-caption" style="color: var(--feedback-critical-ink);" role="alert">
