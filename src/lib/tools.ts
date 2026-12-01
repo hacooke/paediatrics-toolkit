@@ -14,6 +14,7 @@ import IconGrowthCharts from './icons/IconGrowthCharts.svelte';
 import IconParacetamolOverdose from './icons/IconParacetamolOverdose.svelte';
 import IconWeightLoss from './icons/IconWeightLoss.svelte';
 import IconWetflag from './icons/IconWetflag.svelte';
+import WeightLossTool from './tools/WeightLossTool.svelte';
 
 // Re-export plain data
 export {
@@ -28,6 +29,11 @@ export {
   type AppRoute,
   pwaShortcutsData,
 } from './tools-data';
+
+export { WeightLossTool };
+
+// Export as default for convenience
+export default WeightLossTool;
 
 export interface ToolConfig {
   id: string;

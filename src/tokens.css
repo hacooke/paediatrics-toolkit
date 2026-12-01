@@ -268,6 +268,7 @@ body {
 /* Module tone classes — apply to card/container elements */
 .tone-yellow { background: var(--tone-yellow-bg); color: var(--tone-yellow-ink); }
 .tone-mint { background: var(--tone-mint-bg); color: var(--tone-mint-ink); }
+.mint { background: var(--tone-mint-bg); color: var(--tone-mint-ink); }
 .tone-sky { background: var(--tone-sky-bg); color: var(--tone-sky-ink); }
 .tone-lavender { background: var(--tone-lavender-bg); color: var(--tone-lavender-ink); }
 .tone-pink { background: var(--tone-pink-bg); color: var(--tone-pink-ink); }
@@ -473,6 +474,5 @@ body {
 .card-base {
   border-radius: var(--radius-lg);
   padding: var(--space-5) var(--space-6);
-  background: var(--surface-container);
   color: var(--ink-primary);
 }
