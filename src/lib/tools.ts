@@ -49,6 +49,10 @@ export interface ToolConfig {
 // Tools with icon components
 export const tools: ToolConfig[] = [
   {
+    ...toolsData[6],
+    icon: IconWetflag,
+  },
+  {
     ...toolsData[0],
     icon: IconMaintenanceFluids,
   },
@@ -61,19 +65,15 @@ export const tools: ToolConfig[] = [
     icon: IconBpPercentile,
   },
   {
+    ...toolsData[5],
+    icon: IconWeightLoss,
+  },
+  {
     ...toolsData[3],
     icon: IconGrowthCharts,
   },
   {
     ...toolsData[4],
     icon: IconParacetamolOverdose,
-  },
-  {
-    ...toolsData[5],
-    icon: IconWeightLoss,
-  },
-  {
-    ...toolsData[6],
-    icon: IconWetflag,
   },
 ];
