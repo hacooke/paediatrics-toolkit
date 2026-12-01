@@ -17,6 +17,7 @@ import IconWetflag from './icons/IconWetflag.svelte';
 import WeightLossTool from './tools/WeightLossTool.svelte';
 import MaintenanceFluidsTool from './tools/MaintenanceFluidsTool.svelte';
 import NeonatalJaundiceTool from './tools/NeonatalJaundiceTool.svelte';
+import WetFlagTool from './tools/WetflagTool.svelte';
 
 // Re-export plain data
 export {
@@ -32,7 +33,7 @@ export {
   pwaShortcutsData,
 } from './tools-data';
 
-export { WeightLossTool, MaintenanceFluidsTool, NeonatalJaundiceTool };
+export { WeightLossTool, MaintenanceFluidsTool, NeonatalJaundiceTool, WetFlagTool };
 
 export interface ToolConfig {
   id: string;
