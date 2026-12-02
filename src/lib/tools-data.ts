@@ -62,6 +62,8 @@ export const toolsData = [
     description: 'WHO/CDC percentiles, z-scores, growth velocity.',
     guidelineUrl: 'https://www.cdc.gov/growthcharts/',
     guidelineLabel: 'CDC Growth Charts / WHO Child Growth Standards',
+    dataSource: 'RCPCH UK-WHO Growth Charts LMS parameters',
+    dataSourceUrl: 'https://github.com/rcpch/rcpchgrowth-python/tree/v4.6.0/rcpchgrowth/data_tables/uk-who_resources',
   },
   {
     id: 'paracetamol-overdose',
