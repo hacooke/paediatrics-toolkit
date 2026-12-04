@@ -19,6 +19,7 @@ import MaintenanceFluidsTool from './tools/MaintenanceFluidsTool.svelte';
 import NeonatalJaundiceTool from './tools/NeonatalJaundiceTool.svelte';
 import WetFlagTool from './tools/WetflagTool.svelte';
 import BpPercentileTool from './tools/bp-percentile/BpPercentileTool.svelte';
+import GrowthChartsTool from './growth/GrowthChartsTool.svelte';
 
 // Re-export plain data
 export {
@@ -34,8 +35,7 @@ export {
   pwaShortcutsData,
 } from './tools-data';
 
-export { WeightLossTool, MaintenanceFluidsTool, NeonatalJaundiceTool, WetFlagTool };
-export { BpPercentileTool };
+export { WeightLossTool, MaintenanceFluidsTool, NeonatalJaundiceTool, WetFlagTool, BpPercentileTool, GrowthChartsTool };
 
 export interface ToolConfig {
   id: string;
