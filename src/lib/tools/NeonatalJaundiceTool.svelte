@@ -559,7 +559,7 @@
           aria-label="NICE CG98 bilirubin threshold chart for {gestationLabel}"
         >
           <!-- Horizontal gridlines & Y-axis labels -->
-          {#each [0, 100, 200, 300, 400, 500] as tickY}
+          {#each [0, 100, 200, 300, 400, 500] as tickY (tickY)}
             <line
               x1={CHART.padLeft}
               y1={toY(tickY)}
@@ -580,7 +580,7 @@
           {/each}
 
           <!-- Vertical gridlines & X-axis labels -->
-          {#each [0, 24, 48, 72, 96, 120, 144, 168] as tickX}
+          {#each [0, 24, 48, 72, 96, 120, 144, 168] as tickX (tickX)}
             <line
               x1={toX(tickX)}
               y1={CHART.padTop}
@@ -682,7 +682,7 @@
           <div class="rounded-2xl p-4 text-center {badge.classes}">
             <div class="font-display text-lg font-bold">{badge.label}</div>
             <p class="text-caption mt-0.5 opacity-90">
-              Reading #{output.latestIndex}: <strong>{output.latestBilirubin} µmol/L</strong> at{' '}
+              Reading #{output.latestIndex}: <strong>{output.latestBilirubin} µmol/L</strong> at 
               <strong>{output.ageHours.toFixed(1)} hrs</strong> ({gestationLabel})
             </p>
           </div>

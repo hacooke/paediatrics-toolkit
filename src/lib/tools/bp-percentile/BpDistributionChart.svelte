@@ -64,13 +64,13 @@
     </span>
     <div class="flex items-center gap-3 text-xs opacity-80">
       <span class="flex items-center gap-1">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500/40"></span> &lt;90th
+        <span class="inline-block size-2.5 rounded-full bg-emerald-500/40"></span> &lt;90th
       </span>
       <span class="flex items-center gap-1">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500/45"></span> 90–95th
+        <span class="inline-block size-2.5 rounded-full bg-amber-500/45"></span> 90–95th
       </span>
       <span class="flex items-center gap-1">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-500/45"></span> ≥95th
+        <span class="inline-block size-2.5 rounded-full bg-red-500/45"></span> ≥95th
       </span>
     </div>
   </div>

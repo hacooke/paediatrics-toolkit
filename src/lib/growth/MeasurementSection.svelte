@@ -76,7 +76,7 @@
                 value={entry.ageValue}
                 oninput={(e) =>
                   onUpdate(entry.id, { ageValue: (e.currentTarget as HTMLInputElement).value })}
-                class="input-base touch-target !w-full min-w-0 max-w-full px-2.5"
+                class="input-base touch-target w-full! min-w-0 max-w-full px-2.5"
               />
               <select
                 id="{type}-{entry.id}-unit"
@@ -90,7 +90,7 @@
                       | 'months'
                       | 'years',
                   })}
-                class="input-base touch-target font-display font-semibold !w-full min-w-0 max-w-full px-2.5"
+                class="input-base touch-target font-display font-semibold w-full! min-w-0 max-w-full px-2.5"
               >
                 <option value="days">days</option>
                 <option value="weeks">weeks</option>
@@ -115,7 +115,7 @@
                 value={entry.value}
                 oninput={(e) =>
                   onUpdate(entry.id, { value: (e.currentTarget as HTMLInputElement).value })}
-                class="input-base touch-target !w-full min-w-0 max-w-full px-2.5"
+                class="input-base touch-target w-full! min-w-0 max-w-full px-2.5"
               />
             </div>
           </div>
